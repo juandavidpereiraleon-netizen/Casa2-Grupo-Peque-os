@@ -1,0 +1,1542 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grupos Casa2</title>
+<meta name="claude:search" content="App de grupos pequeños para parejas de un ministerio de matrimonios, en modo demo. Se entra con el celular, se ven los grupos de la temporada con su cupo y se inscriben; los líderes crean y administran grupos y los administradores ven el panorama y las parejas sin grupo. Diseño negro y dorado, pensado para celular, con barra para cambiar entre los roles.">
+<meta name="description" content="Grupos pequeños de Casa2 · Matrimonio Integral">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Casa2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;--surface:#0b0b0b;--surface-2:#121212;--surface-3:#181818;--line:#1e1e1e;--line-2:#2a2a2a;
+  --text:#f3f1ec;--muted:#8b8781;--soft:#bdb8b0;--accent:#d8b47c;--accent-2:#e7c995;--accent-soft:rgba(216,180,124,.12);
+  --ok:#9fd3a6;--ok-soft:rgba(159,211,166,.12);--error:#ff6b5e;--error-soft:rgba(255,107,94,.12);
+  --top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);
+  --nav:72px;--r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;background:#000}
+body{background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;overscroll-behavior-y:none}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+[hidden]{display:none!important}
+.serif{font-family:"Cormorant Garamond",serif;font-weight:500}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:14px;background:var(--accent);color:#120d05;font-weight:800;font-size:17px;text-decoration:none;transition:filter .2s,transform .12s;width:100%;text-align:center;line-height:1.2}
+.btn:active{transform:scale(.98)}
+.btn:hover{filter:brightness(1.06)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line-2);font-weight:700}
+.btn.soft{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(216,180,124,.35)}
+.btn.danger{background:transparent;color:var(--error);border:1px solid rgba(255,107,94,.4);font-weight:700}
+.btn.wa{background:#1f3a29;color:#b6f0c6;border:1px solid #2e5a3e}
+.btn.sm{min-height:44px;font-size:15px;padding:0 16px;border-radius:12px;width:auto}
+.btn svg{width:20px;height:20px;flex-shrink:0}
+.btn.cargando{pointer-events:none;color:transparent!important;position:relative}
+.btn.cargando::after{content:"";position:absolute;width:22px;height:22px;border:2.5px solid rgba(0,0,0,.25);border-top-color:#120d05;border-radius:50%;animation:spin .7s linear infinite}
+.btn.ghost.cargando::after,.btn.soft.cargando::after,.btn.danger.cargando::after{border-color:var(--line-2);border-top-color:var(--accent)}
+.link{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(216,180,124,.4);padding:10px 4px;font-size:16px}
+.iconbtn{width:48px;height:48px;border-radius:14px;border:1px solid var(--line-2);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.iconbtn svg{width:22px;height:22px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:30px;height:30px;border:2.5px solid var(--line-2);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:60px auto}
+
+/* ---------- campos ---------- */
+.field{display:block;margin-bottom:18px}
+.field>span{display:block;font-size:15px;font-weight:700;margin-bottom:8px;color:var(--text)}
+.field>span small{font-weight:500;color:var(--muted)}
+.input{width:100%;min-height:58px;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;color:var(--text);font-size:18px;padding:14px 16px;outline:none;color-scheme:dark;transition:border-color .2s}
+.input:focus{border-color:var(--accent)}
+textarea.input{min-height:120px;resize:vertical;line-height:1.45}
+.input.big{font-size:24px;text-align:center;letter-spacing:.06em;font-weight:600}
+.hint{font-size:14px;color:var(--muted);margin-top:8px}
+.err{color:var(--error);font-size:15px;font-weight:600;margin-top:10px;min-height:0}
+.err:empty{display:none}
+.check{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface);cursor:pointer;font-size:14.5px;color:var(--soft);line-height:1.45}
+.check input{width:24px;height:24px;accent-color:var(--accent);flex-shrink:0;margin-top:1px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button,.dias button{min-height:52px;border-radius:12px;border:1px solid var(--line-2);font-weight:700;color:var(--soft);font-size:16px}
+.seg button.on,.dias button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--text)}
+.dias{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dias button{font-size:15px;min-height:48px}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:58px;height:58px;border-radius:14px;border:1px solid var(--line-2);font-size:28px;font-weight:600;color:var(--accent)}
+.stepper output{flex:1;text-align:center;font-family:"Cormorant Garamond",serif;font-size:40px;line-height:1}
+.stepper output small{display:block;font-family:Manrope;font-size:13px;color:var(--muted);margin-top:4px}
+.foto-pick{width:100%;aspect-ratio:16/9;border:1.5px dashed var(--line-2);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-weight:700;overflow:hidden;position:relative;background:var(--surface)}
+.foto-pick svg{width:30px;height:30px;color:var(--accent)}
+.foto-pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto-acc{display:flex;gap:8px;margin-top:10px}
+.foto-acc .btn{flex:1}
+
+/* ---------- entrada ---------- */
+.login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(32px + var(--top)) 22px calc(32px + var(--bottom));
+  background:radial-gradient(90% 55% at 50% 0%,rgba(216,180,124,.13),transparent 70%),#000}
+.login-box{width:100%;max-width:400px}
+.login-box .logo{height:52px;width:auto;margin:0 auto 40px}
+.login-box h1{font-size:46px;line-height:1.02;margin:14px 0 12px}
+.login-box h1 em{color:var(--accent)}
+.login-box .lead{color:var(--soft);font-size:17px;margin-bottom:28px}
+.login-box .btn{margin-top:6px}
+.login-foot{text-align:center;margin-top:18px}
+.resultados{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.resultado{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface);text-align:left;min-height:64px}
+.resultado b{display:block;font-size:16px}
+.resultado span{font-size:14px;color:var(--muted)}
+.resultado:hover,.resultado:focus-visible{border-color:var(--accent)}
+
+/* ---------- estructura ---------- */
+.top{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-top:var(--top)}
+.top-in{max-width:640px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{height:34px;width:auto}
+.avatar{height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(216,180,124,.45);background:var(--accent-soft);color:var(--accent);font-family:"Cormorant Garamond",serif;font-size:20px;display:inline-flex;align-items:center;justify-content:center;gap:2px}
+.avatar i{font-style:italic;font-size:.75em;color:#8a7350;margin:0 2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px calc(var(--nav) + var(--bottom) + 40px)}
+.demo-bar{background:#1b150b;color:var(--accent);font-size:13px;font-weight:700;text-align:center;padding:8px 12px;padding-top:calc(8px + var(--top))}
+.demo-t{margin-bottom:6px;opacity:.85}
+.demo-roles{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.demo-roles button{height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(216,180,124,.45);color:var(--accent-2);font-weight:800;font-size:13px}
+.demo-roles button.on{background:var(--accent);color:#120d05;border-color:var(--accent)}
+.demo-roles button.r{border-style:dashed;color:var(--muted)}
+.demo-bar+.app .top,.demo-bar+.login{padding-top:0}
+
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(5,5,5,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:var(--bottom)}
+.nav-in{max-width:640px;margin:0 auto;display:flex}
+.nav button{flex:1;height:var(--nav);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:13px;font-weight:700;position:relative}
+.nav button svg{width:24px;height:24px}
+.nav button.on{color:var(--accent)}
+.nav button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;background:var(--accent);border-radius:0 0 2px 2px}
+
+/* ---------- inicio ---------- */
+.temp{padding:30px 0 24px}
+.temp h1{font-size:52px;line-height:1;margin:12px 0 10px}
+.temp p{color:var(--soft);font-size:16px}
+.temp .fechas{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:700;color:var(--muted);padding:7px 12px;border:1px solid var(--line-2);border-radius:999px}
+.temp .fechas svg{width:16px;height:16px;color:var(--accent)}
+.mio{border-radius:22px;padding:22px;background:linear-gradient(155deg,rgba(216,180,124,.18),rgba(216,180,124,.04) 60%),var(--surface);border:1px solid rgba(216,180,124,.35);margin-bottom:28px}
+.mio .eyebrow{font-size:11px}
+.mio h2{font-size:36px;line-height:1.05;margin:10px 0 6px}
+.mio .lider{color:var(--soft);font-size:15px}
+.mio .datos{display:grid;gap:10px;margin:18px 0}
+.dato{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:600}
+.dato svg{width:22px;height:22px;color:var(--accent);flex-shrink:0}
+.dato span{color:var(--muted);font-weight:500;font-size:14px;display:block;line-height:1.2}
+.mio .acc{display:grid;gap:10px}
+.aviso{border-radius:18px;padding:20px;background:var(--surface);border:1px solid var(--line-2);margin-bottom:28px;display:flex;gap:14px;align-items:flex-start}
+.aviso svg{width:26px;height:26px;color:var(--accent);flex-shrink:0;margin-top:2px}
+.aviso b{display:block;font-size:17px;margin-bottom:2px}
+.aviso p{color:var(--soft);font-size:15px}
+.aviso .btn{margin-top:14px}
+.instalar{display:flex;align-items:center;gap:14px;padding:14px 14px 14px 16px;border-radius:16px;border:1px solid var(--line-2);background:var(--surface);margin-bottom:22px}
+.instalar img{width:44px;height:44px;border-radius:11px}
+.instalar div{flex:1;line-height:1.3}
+.instalar b{font-size:15px;display:block}
+.instalar span{font-size:13.5px;color:var(--muted)}
+.instalar .x{width:40px;height:40px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.instalar .x svg{width:18px;height:18px}
+.secth{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:6px 0 14px}
+.secth h2{font-size:30px;line-height:1.1}
+.secth span{color:var(--muted);font-size:14px;font-weight:700}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.chip{height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);font-size:15px;font-weight:700;color:var(--soft);white-space:nowrap;flex-shrink:0}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--text)}
+.buscar{position:relative;margin-bottom:12px}
+.buscar input{padding-left:48px;min-height:52px;font-size:16px;border-radius:999px}
+.buscar svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.lista{display:grid;gap:14px}
+.gcard{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .2s,transform .15s}
+.gcard:active{transform:scale(.99)}
+.gcard:hover{border-color:var(--line-2)}
+.gcard.es-mio{border-color:rgba(216,180,124,.5)}
+.gimg{position:relative;aspect-ratio:16/8;background:#0e0e0e;overflow:hidden}
+.gimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arte{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(70% 80% at 30% 20%,rgba(216,180,124,.2),transparent 70%),linear-gradient(160deg,#16130e,#070707)}
+.arte span{font-family:"Cormorant Garamond",serif;font-size:64px;color:var(--accent);font-style:italic;opacity:.85}
+.gimg .pill{position:absolute;right:12px;top:12px;z-index:2}
+.pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:800;background:rgba(0,0,0,.65);border:1px solid var(--line-2);color:var(--soft);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.abierto{color:var(--ok);border-color:rgba(159,211,166,.4)}
+.pill.lleno{color:var(--error);border-color:rgba(255,107,94,.4)}
+.pill.cerrado{color:var(--muted)}
+.pill.mio{color:#120d05;background:var(--accent);border-color:var(--accent)}
+.gbody{padding:16px 18px 18px}
+.gbody h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:28px;line-height:1.1}
+.gbody .lid{color:var(--muted);font-size:15px;margin-top:4px}
+.gmeta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:15px;font-weight:600;color:var(--soft)}
+.gmeta span{display:inline-flex;align-items:center;gap:7px}
+.gmeta svg{width:17px;height:17px;color:var(--accent)}
+.cupo{display:flex;align-items:center;gap:12px;margin-top:14px}
+.cupo .bar{flex:1;height:6px;border-radius:6px;background:var(--line-2);overflow:hidden}
+.cupo .bar i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.cupo .bar i.full{background:var(--error)}
+.cupo span{font-size:14px;color:var(--muted);font-weight:700;white-space:nowrap}
+.vacio{text-align:center;padding:48px 16px;color:var(--muted);border:1px dashed var(--line-2);border-radius:var(--r)}
+.vacio>svg{width:38px;height:38px;color:var(--accent);margin:0 auto 12px;opacity:.8}
+.vacio b{display:block;color:var(--text);font-size:18px;margin-bottom:6px}
+.vacio .btn{margin-top:18px}
+
+/* ---------- pantallas encima ---------- */
+.ov{position:fixed;inset:0;z-index:50;background:#000;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.ov.open{transform:none;visibility:visible}
+.ov-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(10px + var(--top)) 14px 10px;background:rgba(0,0,0,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.ov-bar h2{flex:1;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-body{max-width:640px;margin:0 auto;padding:0 18px calc(130px + var(--bottom))}
+.ov-body.pad{padding-top:22px}
+.hero-img{position:relative;aspect-ratio:16/10;margin:0 -18px;background:#0e0e0e;overflow:hidden}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#000 100%)}
+.hero-img .arte span{font-size:110px}
+@media(min-width:640px){.hero-img{margin:18px 0 0;border-radius:20px}}
+.det h1{font-size:44px;line-height:1.02;margin:12px 0 8px}
+.det .lid{color:var(--soft);font-size:16px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:22px 0}
+.info div{background:var(--surface);padding:16px}
+.info span{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:4px}
+.info b{font-size:17px;line-height:1.3;display:block;word-break:break-word}
+.desc{font-size:17px;color:var(--soft);white-space:pre-line;line-height:1.6}
+.blk-h{display:flex;align-items:center;gap:12px;margin:30px 0 14px}
+.blk-h span{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:800;white-space:nowrap}
+.blk-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.estado-box{border-radius:16px;padding:18px;display:flex;gap:14px;align-items:flex-start;margin-top:22px}
+.estado-box svg{width:26px;height:26px;flex-shrink:0}
+.estado-box b{display:block;font-size:17px}
+.estado-box p{font-size:15px;color:var(--soft);margin-top:2px}
+.estado-box.ok{background:var(--ok-soft);border:1px solid rgba(159,211,166,.3)}
+.estado-box.ok svg{color:var(--ok)}
+.estado-box.no{background:var(--surface);border:1px solid var(--line-2)}
+.estado-box.no svg{color:var(--muted)}
+.estado-box.gold{background:var(--accent-soft);border:1px solid rgba(216,180,124,.35)}
+.estado-box.gold svg{color:var(--accent)}
+.acciones{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:14px 18px calc(14px + var(--bottom));background:linear-gradient(180deg,transparent,#000 28%)}
+.acciones-in{max-width:640px;margin:0 auto;display:grid;gap:10px}
+.fila2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fila2 .btn{padding:0 10px;font-size:16px;white-space:nowrap}
+
+/* gestión */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:34px;line-height:1}
+.stat span{font-size:13px;color:var(--muted);font-weight:700}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line-2);width:100%;text-align:left}
+.switch b{display:block;font-size:16px}
+.switch span{font-size:14px;color:var(--muted)}
+.tog{width:56px;height:32px;border-radius:999px;background:var(--line-2);position:relative;flex-shrink:0;transition:background .2s}
+.tog::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#777;transition:transform .2s,background .2s}
+.switch[aria-checked="true"] .tog{background:var(--accent)}
+.switch[aria-checked="true"] .tog::after{transform:translateX(24px);background:#120d05}
+.miembros{display:grid;gap:10px}
+.miembro{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.miembro .n{display:flex;gap:12px;align-items:center}
+.ini{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#1a1712;color:var(--accent);font-family:"Cormorant Garamond",serif;font-size:19px}
+.miembro b{display:block;font-size:16px;line-height:1.3}
+.miembro .tel{font-size:14px;color:var(--muted)}
+.miembro .acc{display:flex;gap:8px;margin-top:12px}
+.miembro .acc .btn{flex:1;min-height:44px;font-size:14px;padding:0 10px}
+
+/* historial y admin */
+.hist{display:grid;gap:12px}
+.hitem{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hitem .t{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.hitem h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;line-height:1.1;margin:6px 0 4px}
+.hitem p{font-size:15px;color:var(--soft)}
+.hitem .f{font-size:14px;color:var(--muted);margin-top:8px}
+.hitem ul{list-style:none;margin-top:12px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px;font-size:15px;color:var(--soft)}
+.hitem li::before{content:"·";color:var(--accent);margin-right:8px;font-weight:800}
+details.adm{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+details.adm summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:12px}
+details.adm summary::-webkit-details-marker{display:none}
+details.adm summary div{flex:1;min-width:0}
+details.adm summary b{display:block;font-size:17px}
+details.adm summary span{font-size:14px;color:var(--muted)}
+details.adm summary svg{width:20px;height:20px;color:var(--muted);transition:transform .2s}
+details.adm[open] summary svg{transform:rotate(180deg)}
+details.adm .in{padding:0 18px 18px}
+.mini{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.mini a{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
+select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d8b47c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:20px;padding-right:48px}
+
+/* ---------- diálogos ---------- */
+.dlg-fondo{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .22s}
+.dlg-fondo.open{opacity:1;pointer-events:auto}
+.dlg{visibility:hidden;position:fixed;left:0;right:0;bottom:0;z-index:81;background:var(--surface-2);border-top:1px solid var(--line-2);border-radius:24px 24px 0 0;padding:10px 20px calc(22px + var(--bottom));max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+.dlg.open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.dlg-in{max-width:520px;margin:0 auto}
+.dlg .asa{width:44px;height:5px;border-radius:5px;background:var(--line-2);margin:0 auto 18px}
+.dlg h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:32px;line-height:1.1;margin-bottom:8px}
+.dlg p.txt{color:var(--soft);font-size:16px;margin-bottom:20px}
+.dlg .botones{display:grid;gap:10px;margin-top:8px}
+.datos-conf{background:var(--surface);border:1px solid var(--line-2);border-radius:14px;padding:16px;margin-bottom:18px}
+.datos-conf .r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:15px}
+.datos-conf .r span{color:var(--muted)}
+.datos-conf .r b{text-align:right}
+.pasos{list-style:none;display:grid;gap:12px;margin:6px 0 20px;counter-reset:p}
+.pasos li{display:flex;gap:14px;align-items:center;font-size:16px;counter-increment:p}
+.pasos li::before{content:counter(p);width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);font-weight:800;border:1px solid rgba(216,180,124,.4)}
+.pasos svg{width:20px;height:20px;vertical-align:-4px;color:var(--accent)}
+.perfil-h{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.perfil-h .avatar{height:58px;min-width:58px;font-size:24px}
+.perfil-h b{display:block;font-size:18px;line-height:1.3}
+.perfil-h span{color:var(--muted);font-size:15px}
+.roles{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.roles span{font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;background:var(--accent);color:#120d05}
+
+.toast{position:fixed;left:50%;top:calc(var(--top) + 14px);z-index:90;transform:translate(-50%,-20px);width:max-content;opacity:0;pointer-events:none;transition:all .25s;background:#f3f1ec;color:#111;font-weight:700;font-size:15px;padding:14px 20px;border-radius:14px;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.5);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#3a1512;color:#ffd6d2;border:1px solid rgba(255,107,94,.5)}
+/* fechas, notas y ficha */
+.fase{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:700;color:var(--ok)}
+.fase i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.fase.antes{color:var(--accent)}.fase.cerradas{color:var(--muted)}
+.nota{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--soft);margin:0 0 16px;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.35)}
+.nota svg{width:18px;height:18px;color:var(--ok);flex-shrink:0;margin-top:2px}
+.fases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:-6px 0 16px}
+.fases div{border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.fases div.ok{border-color:rgba(159,211,166,.35)}
+.fases span{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.fases b{font-size:14px;line-height:1.3;display:block;margin-top:2px}
+.stats.s4{grid-template-columns:repeat(2,1fr)}
+@media(min-width:520px){.stats.s4{grid-template-columns:repeat(4,1fr)}}
+details.adm summary .ini{width:40px;height:40px;font-size:20px}
+.ficha{border:1px solid var(--line);border-radius:14px;padding:4px 14px;background:var(--surface-2)}
+.ficha .r{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.ficha .r:first-child{border-top:0}
+.ficha .r span{color:var(--muted);flex-shrink:0}
+.ficha .r b{text-align:right;font-weight:600}
+.ficha a{color:var(--accent);text-decoration:none}
+.sub{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:18px 0 4px}
+.mini b{display:block;font-size:15px}
+.mini span{display:block;font-size:13.5px;color:var(--muted)}
+.mini a svg{width:22px;height:22px;color:var(--ok)}
+.mini a{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line-2);border-radius:12px;flex-shrink:0}
+/* v2: aprobación, sesiones, registro */
+.badge{position:absolute;top:8px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--error);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.nav button span{white-space:nowrap}
+.pill.espera{color:var(--accent);border-color:rgba(216,180,124,.5)}
+.pill.rech{color:var(--error);border-color:rgba(255,107,94,.45)}
+.pill.nuevo{color:var(--ok);border-color:rgba(159,211,166,.45)}
+.estado-box.mal{background:var(--error-soft);border:1px solid rgba(255,107,94,.35)}
+.estado-box.mal svg{color:var(--error)}
+.estado-box .btn.sm{width:auto}
+.coords{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.coords span{width:100%;font-size:13px;color:var(--muted);font-weight:700}
+.coords .btn{width:auto;min-height:40px;font-size:14px}
+.cal{list-style:none;display:grid;gap:8px}
+.cal li{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.cal li .n{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--surface-3);color:var(--muted);font-size:13px;font-weight:800}
+.cal li div{flex:1;min-width:0}
+.cal li b{display:block;font-size:16px}
+.cal li span{font-size:14px;color:var(--muted)}
+.cal li em{font-style:normal;font-size:12px;font-weight:800;color:#120d05;background:var(--accent);padding:4px 10px;border-radius:999px}
+.cal li.prox{border-color:rgba(216,180,124,.5)}
+.cal li.prox .n{background:var(--accent);color:#120d05}
+.cal li.pas{opacity:.45}
+.cal li.pas b{text-decoration:line-through;text-decoration-color:var(--muted)}
+.lugar{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line-2);border-radius:16px;background:var(--surface);margin:0 0 12px}
+.lugar>svg{width:24px;height:24px;color:var(--accent);flex-shrink:0}
+.lugar div{flex:1;min-width:0}
+.lugar b{display:block;font-size:16px;line-height:1.35}
+.lugar span{font-size:14px;color:var(--muted)}
+.lugar .btn{width:auto;flex-shrink:0}
+.sesiones{display:grid;gap:10px}
+.ses{border:1px solid var(--line-2);border-radius:16px;padding:12px;background:var(--surface)}
+.ses-top{display:flex;gap:10px;align-items:center}
+.ses-top .n{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:14px}
+.ses-top .input{flex:1;min-width:0;width:100%;min-height:52px}
+.ses{min-width:0}
+@media(max-width:440px){.fila2.apilar{grid-template-columns:1fr}}
+.ses-top .iconbtn[disabled]{opacity:.3}
+.ses-horas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.ses-horas label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted);min-width:0}
+.ses-horas .input{flex:1;min-width:0;width:100%;min-height:50px;font-size:16px;padding:10px}
+fieldset.persona{border:1px solid var(--line-2);border-radius:16px;padding:14px 16px 2px;margin-bottom:16px;background:rgba(255,255,255,.015)}
+fieldset.persona legend{padding:0 8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.rev{border:1px solid rgba(216,180,124,.35);border-radius:20px;padding:16px;background:var(--surface)}
+.rev-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.rev-h .pill{position:static}
+.rev-img{border-radius:14px;margin-bottom:12px;aspect-ratio:16/6}
+.rev h3{font-size:30px;line-height:1.1;margin-bottom:8px}
+.cambio{font-size:14.5px;color:var(--soft);background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.ficha small{color:var(--muted);font-weight:500}
+.stats.s4{grid-template-columns:repeat(2,1fr)}
+@media(min-width:560px){.stats.s4{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:1.5s!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar" id="demoBar" hidden>
+  <div class="demo-t">Modo demo · Ver como:</div>
+  <div class="demo-roles">
+    <button data-rol="pareja">Pareja</button><button data-rol="lider">Líder</button><button data-rol="coord">Coordinador</button><button data-rol="admin">Admin</button><button data-rol="nueva">Pareja nueva</button><button data-rol="reset" class="r">Reiniciar</button>
+  </div>
+</div>
+
+<!-- ============ ENTRADA ============ -->
+<main class="login" id="login" hidden>
+  <div class="login-box" id="loginBox"></div>
+</main>
+
+<!-- ============ APP ============ -->
+<div class="app" id="app" hidden>
+  <header class="top"><div class="top-in">
+    <img src="img/logo-casa2.png" alt="CR | Casa2 Matrimonio Integral">
+    <button class="avatar" id="btnPerfil" aria-label="Su perfil"></button>
+  </div></header>
+  <main class="wrap" id="vista"></main>
+  <nav class="nav" aria-label="Secciones"><div class="nav-in" id="nav"></div></nav>
+</div>
+
+<!-- detalle de grupo -->
+<section class="ov" id="ovDetalle" aria-modal="true" role="dialog" aria-label="Grupo">
+  <div class="ov-bar"><button class="iconbtn" data-atras aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><h2>Grupo</h2></div>
+  <div class="ov-body det" id="detalle"></div>
+</section>
+<!-- administrar grupo (líder) -->
+<section class="ov" id="ovGestion" aria-modal="true" role="dialog" aria-label="Administrar grupo">
+  <div class="ov-bar"><button class="iconbtn" data-atras aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><h2 id="gestionTit">Su grupo</h2></div>
+  <div class="ov-body" id="gestion"></div>
+</section>
+<!-- crear / editar grupo -->
+<section class="ov" id="ovForm" aria-modal="true" role="dialog" aria-label="Grupo pequeño">
+  <div class="ov-bar"><button class="iconbtn" data-atras aria-label="Cancelar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button><h2 id="formTit">Crear grupo pequeño</h2></div>
+  <form class="ov-body pad" id="formGrupo" novalidate></form>
+</section>
+
+<div class="dlg-fondo" id="dlgFondo"></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="dlg-in"><div class="asa"></div><div id="dlgCont"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   Pega aquí el link /exec del Apps Script de GRUPOS
+   (si lo dejas así, la app abre en modo demo)
+   ========================================================= */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz9FN7NpRYrp_KVxbwVJGCC4vnAGqdtJ5i6QUjfmcPlLrbacROupTJyWkgkr5Afxzlv/exec';
+
+const DEMO = new URLSearchParams(location.search).has('demo') || !SCRIPT_URL.startsWith('https://');
+const K_SES = 'casa2-grupos-sesion', K_EST = 'casa2-grupos-estado', K_INST = 'casa2-grupos-instalar-oculto';
+let SES = null, EST = null, TAB = 'inicio', FILTRO = 'todos', BUSCA = '', ADM_TEMP = null, ADM_DATOS = null;
+const PILA = [];                 // pantallas abiertas encima (para el botón Atrás del celular)
+let ABIERTO = { detalle: null, gestion: null };
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const guarda = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const lee = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function fecha(iso, conAnio){ const m = String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m) return '';
+  const y = +m[1]; return `${+m[3]} de ${MESES[+m[2]-1]}${(conAnio || y !== new Date().getFullYear()) ? ' de ' + y : ''}`; }
+const MC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function fCorta(iso){ const m = String(iso||'').match(/^\d{4}-(\d{2})-(\d{2})/); return m ? `${+m[2]} ${MC[+m[1]-1]}` : ''; }
+function rango(a, b){ return a && b ? `${fecha(a)} – ${fecha(b, true)}` : fecha(a, true); }
+function hora12(h){ const m = String(h||'').match(/^(\d{1,2}):(\d{2})/); if(!m) return h||''; let hh = +m[1]; const ap = hh >= 12 ? 'p. m.' : 'a. m.'; hh = hh % 12 || 12; return `${hh}:${m[2]} ${ap}`; }
+const soloDig = s => String(s||'').replace(/\D/g,'');
+function normCel(s){ const d = soloDig(s); return d.length > 10 ? d.slice(-10) : d; }
+function fmtCel(s){ const d = normCel(s); return d.length === 10 ? `${d.slice(0,3)} ${d.slice(3,6)} ${d.slice(6)}` : (s||''); }
+const wa = (cel, txt) => { const d = normCel(cel); return d ? `https://wa.me/57${d}${txt ? '?text=' + encodeURIComponent(txt) : ''}` : ''; };
+const primer = n => String(n||'').trim().split(/\s+/)[0] || '';
+const pareja = (a, b) => `${primer(a)} y ${primer(b)}`;
+const iniciales = (a, b) => `${esc((primer(a)[0]||'').toUpperCase())}<i>&amp;</i>${esc((primer(b)[0]||'').toUpperCase())}`;
+function imgUrl(id, w){ if(!id) return ''; if(String(id).startsWith('demo-img')) { try { return sessionStorage.getItem(id) || ''; } catch(e){ return ''; } }
+  return `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w||1000}`; }
+function arte(g){ const l = (String(g.nombre||'C').trim()[0]||'C').toUpperCase(); const src = imgUrl(g.imagen, 1000);
+  return `<div class="arte"><span>${esc(l)}</span></div>${src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">` : ''}`; }
+
+const I = {
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+  reloj:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>',
+  gente:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.6.2 4.4 2 5 5.4"/></svg>',
+  casa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
+  estrella:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+  hist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>',
+  escudo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>',
+  candado:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>',
+  mas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>',
+  tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  lapiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  foto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>',
+  buscar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+  compartir:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
+  descargar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>',
+  copiar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  sello:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 6h4a2 2 0 0 1 2 2v2H4v-2a2 2 0 0 1 2-2h4z"/><path d="M5 17h14M7 21h10"/></svg>',
+  lista:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>',
+};
+
+/* ---------- conexión con el servidor ---------- */
+async function api(accion, datos){
+  const cuerpo = Object.assign({ accion }, datos || {}, SES ? { id: SES.id, token: SES.token } : {});
+  let out;
+  try {
+    if (DEMO) { await espera(320); out = demoApi(cuerpo); }
+    else {
+      const r = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(cuerpo) });
+      out = await r.json();
+    }
+  } catch (e) {
+    throw new Error(navigator.onLine === false ? 'No hay internet. Revisen su conexión e intenten de nuevo.' : 'No pudimos conectarnos. Intenten de nuevo en un momento.');
+  }
+  if (!out.ok) {
+    if (out.sesion === false) { cerrarSesion(true); throw new Error('Por seguridad deben entrar de nuevo con su celular.'); }
+    throw new Error(out.error || 'Algo salió mal. Intenten de nuevo.');
+  }
+  if (out.sesion) { SES = out.sesion; guarda(K_SES, SES); }
+  if (out.estado) ponerEstado(out.estado);
+  return out;
+}
+/** Pone el botón en "cargando" mientras corre la acción y muestra el error si falla. */
+async function conCarga(btn, fn, errEl){
+  if (btn) btn.classList.add('cargando');
+  if (errEl) errEl.textContent = '';
+  try { return await fn(); }
+  catch (e) { if (errEl) errEl.textContent = e.message; else toast(e.message, true); return null; }
+  finally { if (btn) btn.classList.remove('cargando'); }
+}
+function ponerEstado(e){
+  EST = e; guarda(K_EST, e);
+  if (!$('#app').hidden) { pintar(); repintarEncima(); }
+}
+
+let tToast;
+function toast(msg, error){
+  const t = $('#toast'); t.textContent = msg; t.classList.toggle('error', !!error); t.classList.add('on');
+  clearTimeout(tToast); tToast = setTimeout(() => t.classList.remove('on'), error ? 4500 : 2800);
+}
+
+/* =========================================================
+   ENTRADA: celular → (registro si es nueva) → app
+   ========================================================= */
+let PASO = { cel: '' };
+function mostrarLogin(paso){
+  $('#app').hidden = true; $('#login').hidden = false;
+  const b = $('#loginBox');
+  const logo = '<img class="logo" src="img/logo-casa2.png" alt="CR | Casa2 Matrimonio Integral">';
+  const demoTip = DEMO ? `<p class="hint" style="text-align:center;margin-top:14px">Usen la barra de arriba para entrar como pareja, líder, coordinador o admin</p>` : '';
+
+  if (!paso || paso === 'cel') {
+    b.innerHTML = `${logo}
+      <div class="eyebrow">Grupos pequeños</div>
+      <h1 class="serif">Bienvenidos a <em>Casa2</em></h1>
+      <p class="lead">Escriban su número de celular para entrar.</p>
+      <form id="fCel" novalidate>
+        <label class="field"><span class="sr">Número de celular</span>
+          <input class="input big" id="cel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="300 123 4567" maxlength="14" value="${esc(fmtCel(PASO.cel))}"></label>
+        <div class="err" id="eCel" role="alert"></div>
+        <button class="btn" type="submit">Continuar</button>
+      </form>
+      <div class="login-foot"><button class="link" id="aRecuperar">¿Cambiaron de número de celular?</button></div>${demoTip}`;
+    const inp = $('#cel'); setTimeout(() => inp.focus(), 50);
+    inp.addEventListener('input', () => { const d = soloDig(inp.value).slice(0, 10); inp.value = fmtCel(d) || d; });
+    $('#fCel').onsubmit = async ev => {
+      ev.preventDefault();
+      const cel = normCel(inp.value);
+      if (cel.length !== 10) { $('#eCel').textContent = 'El número debe tener 10 dígitos, por ejemplo 300 123 4567.'; return; }
+      PASO.cel = cel;
+      const r = await conCarga(ev.submitter || $('#fCel .btn'), () => api('entrar', { celular: cel }), $('#eCel'));
+      if (!r) return;
+      if (r.nuevo) mostrarLogin('registro'); else entrarApp(true);
+    };
+    $('#aRecuperar').onclick = () => mostrarLogin('recuperar');
+  }
+
+  if (paso === 'registro') {
+    let quien = PASO.quien || 'esposo';
+    b.innerHTML = `${logo}
+      <div class="eyebrow">Primera vez</div>
+      <h1 class="serif">Cuéntennos <em>quiénes son</em></h1>
+      <p class="lead">Solo lo hacen una vez. Necesitamos los datos de los dos.</p>
+      <form id="fReg" novalidate>
+        ${segQuien('rQuien', quien, `El ${esc(fmtCel(PASO.cel))} es el celular…`)}
+        <fieldset class="persona"><legend>Esposo</legend>
+          <label class="field"><span>Nombre completo</span><input class="input" id="rEsposo" autocomplete="off" autocapitalize="words" placeholder="Nombres y apellidos"></label>
+          <label class="field"><span>Celular</span>${campoCel('rCelO', quien === 'esposo' ? PASO.cel : '')}</label>
+        </fieldset>
+        <fieldset class="persona"><legend>Esposa</legend>
+          <label class="field"><span>Nombre completo</span><input class="input" id="rEsposa" autocomplete="off" autocapitalize="words" placeholder="Nombres y apellidos"></label>
+          <label class="field"><span>Celular</span>${campoCel('rCelA', quien === 'esposa' ? PASO.cel : '')}</label>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="rAut"><span>Autorizamos a Casa2 de la iglesia Casa sobre la Roca a guardar y usar nuestros nombres y celulares para organizar los grupos pequeños y comunicarse con nosotros.</span></label>
+        <div class="err" id="eReg" role="alert"></div>
+        <button class="btn" type="submit" style="margin-top:18px">Registrarnos</button>
+      </form>
+      <div class="login-foot"><button class="link" id="aVolver">Volver</button></div>`;
+    formatearCel('rCelO'); formatearCel('rCelA');
+    activarSeg('rQuien', q => {
+      const o = $('#rCelO'), a = $('#rCelA'), propio = fmtCel(PASO.cel);
+      if (q === 'esposa') { if (normCel(o.value) === PASO.cel) o.value = ''; a.value = propio; }
+      else { if (normCel(a.value) === PASO.cel) a.value = ''; o.value = propio; }
+      quien = PASO.quien = q;
+    });
+    setTimeout(() => $('#rEsposo').focus(), 50);
+    $('#aVolver').onclick = () => mostrarLogin('cel');
+    $('#fReg').onsubmit = async ev => {
+      ev.preventDefault();
+      const esposo = $('#rEsposo').value.trim(), esposa = $('#rEsposa').value.trim();
+      const celEsposo = normCel($('#rCelO').value), celEsposa = normCel($('#rCelA').value);
+      const e = $('#eReg');
+      if (esposo.split(/\s+/).length < 2 || esposa.split(/\s+/).length < 2) { e.textContent = 'Escriban los dos nombres completos, con apellido.'; return; }
+      if (celEsposo.length !== 10 || celEsposa.length !== 10) { e.textContent = 'Escriban los dos celulares, de 10 dígitos cada uno.'; return; }
+      if (celEsposo === celEsposa) { e.textContent = 'Los dos celulares no pueden ser el mismo.'; return; }
+      if (!$('#rAut').checked) { e.textContent = 'Para continuar, marquen la casilla de autorización.'; return; }
+      const r = await conCarga($('#fReg .btn'), () => api('registrar', { esposo, esposa, celEsposo, celEsposa, autoriza: true }), e);
+      if (r) { entrarApp(true); toast('¡Bienvenidos a Casa2!'); }
+    };
+  }
+
+  if (paso === 'recuperar') {
+    b.innerHTML = `${logo}
+      <div class="eyebrow">Cambio de número</div>
+      <h1 class="serif">Busquemos <em>su perfil</em></h1>
+      <p class="lead">Escriban el nombre de uno de los dos, como se registraron.</p>
+      <form id="fBus" novalidate>
+        <label class="field"><span class="sr">Nombre</span><input class="input" id="bNom" autocomplete="off" placeholder="Ej: Carolina Méndez"></label>
+        <div class="err" id="eBus" role="alert"></div>
+        <button class="btn" type="submit">Buscar</button>
+      </form>
+      <div class="resultados" id="resultados"></div>
+      <div class="login-foot"><button class="link" id="aVolver">Volver</button></div>`;
+    setTimeout(() => $('#bNom').focus(), 50);
+    $('#aVolver').onclick = () => mostrarLogin('cel');
+    $('#fBus').onsubmit = async ev => {
+      ev.preventDefault();
+      const texto = $('#bNom').value.trim();
+      if (texto.length < 3) { $('#eBus').textContent = 'Escriban al menos un nombre.'; return; }
+      const r = await conCarga($('#fBus .btn'), () => api('buscar', { texto }), $('#eBus'));
+      if (!r) return;
+      $('#resultados').innerHTML = r.resultados.length
+        ? `<p class="hint">Toquen su nombre:</p>` + r.resultados.map(x => `<button class="resultado" data-id="${esc(x.id)}" data-n="${esc(pareja(x.esposo, x.esposa))}">
+            <div><b>${esc(x.esposo)} y ${esc(x.esposa)}</b><span>Celulares ${esc(x.cel)}${x.cel2 ? ' · ' + esc(x.cel2) : ''}</span></div>${I.chev.replace('<svg', '<svg style="width:20px;transform:rotate(-90deg)"')}</button>`).join('')
+        : `<div class="vacio" style="padding:24px"><b>No los encontramos</b>Revisen el nombre, o regresen y entren con su número nuevo para registrarse.</div>`;
+      document.querySelectorAll('.resultado').forEach(x => x.onclick = () => { PASO.recId = x.dataset.id; PASO.recNom = x.dataset.n; mostrarLogin('nuevoCel'); });
+    };
+  }
+
+  if (paso === 'nuevoCel') {
+    let quien = 'esposo';
+    b.innerHTML = `${logo}
+      <div class="eyebrow">${esc(PASO.recNom)}</div>
+      <h1 class="serif">Su número <em>nuevo</em></h1>
+      <p class="lead">Su grupo y su historial se mantienen.</p>
+      <form id="fNue" novalidate>
+        ${segQuien('nQuien', 'esposo', '¿Quién cambió de número?')}
+        <label class="field"><span>Número nuevo</span><input class="input big" id="nCel" type="tel" inputmode="numeric" placeholder="300 123 4567" maxlength="14"></label>
+        <div class="err" id="eNue" role="alert"></div>
+        <button class="btn" type="submit">Guardar y entrar</button>
+      </form>
+      <div class="login-foot"><button class="link" id="aVolver">Volver</button></div>`;
+    formatearCel('nCel'); activarSeg('nQuien', q => quien = q);
+    $('#aVolver').onclick = () => mostrarLogin('recuperar');
+    $('#fNue').onsubmit = async ev => {
+      ev.preventDefault();
+      const cel = normCel($('#nCel').value);
+      if (cel.length !== 10) { $('#eNue').textContent = 'El número debe tener 10 dígitos.'; return; }
+      const r = await conCarga($('#fNue .btn'), () => api('cambiarCelular', { parejaId: PASO.recId, quien, celular: cel }), $('#eNue'));
+      if (r) { entrarApp(true); toast('Listo, actualizamos su número.'); }
+    };
+  }
+}
+
+function entrarApp(){
+  $('#login').hidden = true; $('#app').hidden = false;
+  TAB = 'inicio'; pintar(); window.scrollTo(0, 0);
+}
+function cerrarSesion(silencio){
+  SES = null; EST = null; guarda(K_SES, null); guarda(K_EST, null);
+  while (PILA.length) cerrarCapa(PILA.pop(), true);
+  cerrarDialogo(); PASO = { cel: '' }; mostrarLogin('cel');
+  if (!silencio) toast('Sesión cerrada');
+}
+
+/* =========================================================
+   APP
+   ========================================================= */
+function pintar(){
+  if (!EST) { $('#vista').innerHTML = '<div class="spin"></div>'; return; }
+  const y = EST.yo;
+  $('#btnPerfil').innerHTML = iniciales(y.esposo, y.esposa);
+  const pend = porAprobar().length;
+  const tabs = [['inicio', 'Grupos', I.casa]];
+  if (y.esLider || y.esAdmin) tabs.push(['liderar', 'Liderar', I.estrella]);
+  if (y.esCoord) tabs.push(['coordinar', 'Coordinar', I.sello, pend]);
+  tabs.push(['historial', 'Historial', I.hist]);
+  if (y.esAdmin) tabs.push(['admin', 'Admin', I.escudo]);
+  if (!tabs.some(t => t[0] === TAB)) TAB = 'inicio';
+  $('#nav').innerHTML = tabs.map(([k, n, ic, badge]) => `<button data-tab="${k}" class="${TAB === k ? 'on' : ''}" ${TAB === k ? 'aria-current="page"' : ''}>${ic}${badge ? `<b class="badge" aria-label="${badge} por aprobar">${badge}</b>` : ''}<span>${n}</span></button>`).join('');
+  ({ inicio: vInicio, liderar: vLiderar, coordinar: vCoordinar, historial: vHistorial, admin: vAdmin })[TAB]();
+}
+$('#nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; TAB = b.dataset.tab; pintar(); window.scrollTo(0, 0); });
+
+const FA = () => (EST.temporada && EST.temporada.fases) || { inscripciones: 'abiertas', puedeCrear: true };
+function lineaInsc(f){
+  f = f || FA();
+  if (f.inscripciones === 'antes') return `Inscripciones abren el ${fecha(f.inscDesde)}`;
+  if (f.inscripciones === 'cerradas') return 'Inscripciones cerradas';
+  return `Inscripciones abiertas hasta el ${fecha(f.limite)}`;
+}
+const grupoPor = id => (EST.grupos || []).find(g => g.id === id);
+const publicos = () => (EST.grupos || []).filter(g => g.aprobacion === 'aprobado');
+const porAprobar = () => (EST.grupos || []).filter(g => g.puedoAprobar);
+
+/* ---------- sesiones (fechas de reunión) ---------- */
+const DS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const DL = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+function hoyISO(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+const fechaObj = iso => { const m = iso.split('-'); return new Date(+m[0], +m[1] - 1, +m[2]); };
+function sumarDias(iso, n){ const d = fechaObj(iso); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function horas(s){ const a = hora12(s.inicio), b = hora12(s.fin); const pa = a.slice(-5), pb = b.slice(-5); return pa === pb ? `${a.slice(0, -6)} – ${b}` : `${a} – ${b}`; }
+function sesCorta(s){ const d = fechaObj(s.fecha); return `${DS[d.getDay()]} ${d.getDate()} ${MC[d.getMonth()]} · ${hora12(s.inicio)}`; }
+function proxima(g){ const h = hoyISO(); return (g.sesiones || []).find(s => s.fecha >= h) || null; }
+function resumenSes(g){
+  const p = proxima(g), n = (g.sesiones || []).length;
+  if (!n) return 'Sin fechas';
+  return p ? `Próxima: ${sesCorta(p)}` : `Terminó el ${fecha((g.sesiones[n - 1] || {}).fecha)}`;
+}
+function calendarioHTML(lista){
+  const h = hoyISO(); let marcada = false;
+  return `<ol class="cal">${(lista || []).map((s, i) => {
+    const d = fechaObj(s.fecha), pasada = s.fecha < h, prox = !pasada && !marcada; if (prox) marcada = true;
+    return `<li class="${pasada ? 'pas' : ''} ${prox ? 'prox' : ''}"><span class="n">${i + 1}</span>
+      <div><b>${DL[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}</b><span>${esc(horas(s))}</span></div>${prox ? '<em>Próxima</em>' : ''}</li>`;
+  }).join('')}</ol>`;
+}
+function lugarTxt(g){ return g.modalidad === 'Virtual' ? 'Virtual' : (g.barrio || g.direccion || 'Presencial'); }
+const mapa = dir => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(dir);
+
+/* ---------- aprobación ---------- */
+const APR = {
+  pendiente: ['espera', 'Esperando aprobación'],
+  rechazado: ['rech', 'No aprobado'],
+  cambios: ['espera', 'Cambios en revisión'],
+};
+function estadoApr(g){ return g.aprobacion !== 'aprobado' ? g.aprobacion : (g.cambios ? 'cambios' : 'aprobado'); }
+function pill(g){
+  if (g.soyMiembro) return '<span class="pill mio">Su grupo</span>';
+  const a = estadoApr(g);
+  if (APR[a]) return `<span class="pill ${APR[a][0]}"><i></i>${APR[a][1]}</span>`;
+  if (g.soyLider) return '<span class="pill mio">Lo lideran</span>';
+  return { abierto: '<span class="pill abierto"><i></i>Con cupo</span>', lleno: '<span class="pill lleno"><i></i>Lleno</span>', cerrado: '<span class="pill cerrado"><i></i>Cerrado</span>' }[g.estado];
+}
+function cupoHTML(g){
+  const pct = g.cupo ? Math.min(100, Math.round(g.inscritos / g.cupo * 100)) : 0;
+  const libres = Math.max(0, g.cupo - g.inscritos);
+  return `<div class="cupo"><div class="bar"><i class="${pct >= 100 ? 'full' : ''}" style="width:${pct}%"></i></div>
+    <span>${g.estado === 'abierto' ? `${libres} ${libres === 1 ? 'cupo libre' : 'cupos libres'}` : `${g.inscritos} de ${g.cupo} parejas`}</span></div>`;
+}
+function tarjeta(g, attr){
+  const n = (g.sesiones || []).length;
+  return `<button class="gcard ${g.soyMiembro ? 'es-mio' : ''}" ${attr || `data-g="${esc(g.id)}"`}>
+    <div class="gimg">${arte(g)}${pill(g)}</div>
+    <div class="gbody"><h3>${esc(g.nombre)}</h3>
+      <div class="lid">Con ${esc(pareja(g.lider.esposo, g.lider.esposa))}${g.area ? ` · ${esc(g.area)}` : ''}</div>
+      <div class="gmeta"><span>${I.cal}${esc(resumenSes(g))}</span><span>${I.lista}${n} ${n === 1 ? 'fecha' : 'fechas'}</span><span>${g.modalidad === 'Virtual' ? I.video : I.pin}${esc(lugarTxt(g))}</span></div>
+      ${cupoHTML(g)}</div></button>`;
+}
+
+/* ---------- Inicio ---------- */
+function vInicio(){
+  const t = EST.temporada, v = $('#vista');
+  if (!t) {
+    v.innerHTML = `<section class="temp"><div class="eyebrow">Grupos pequeños</div><h1 class="serif">Pronto empezamos</h1></section>
+      <div class="vacio">${I.cal}<b>Todavía no hay una temporada abierta</b>Cuando el calendario tenga la próxima temporada, aquí aparecerán los grupos.</div>`;
+    return;
+  }
+  const grupos = publicos();
+  const mio = EST.miGrupoId && grupoPor(EST.miGrupoId);
+  const filtrados = grupos.filter(g => {
+    if (FILTRO === 'cupo' && g.estado !== 'abierto') return false;
+    if (FILTRO === 'presencial' && g.modalidad !== 'Presencial') return false;
+    if (FILTRO === 'virtual' && g.modalidad !== 'Virtual') return false;
+    if (!BUSCA) return true;
+    const q = BUSCA.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    return [g.nombre, g.lider.esposo, g.lider.esposa, g.barrio, g.direccion, g.area].join(' ').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().includes(q);
+  });
+  const pm = mio && proxima(mio);
+  v.innerHTML = `
+    <section class="temp">
+      <div class="eyebrow">Temporada ${esc(t.numero || '')}${t.enCurso ? '' : ' · Próxima'}</div>
+      <h1 class="serif">${esc(t.nombre)}</h1>
+      ${t.tema ? `<p>${esc(t.tema)}</p>` : ''}
+      <div class="fechas">${I.cal}${t.enCurso ? '' : 'Empieza el '}${esc(t.enCurso ? rango(t.inicio, t.fin) : fecha(t.inicio, true))}</div>
+      <div class="fase ${FA().inscripciones}"><i></i>${esc(lineaInsc())}</div>
+    </section>
+    ${bannerInstalar()}
+    ${mio ? `<section class="mio">
+        <div class="eyebrow">Su grupo esta temporada</div>
+        <h2 class="serif">${esc(mio.nombre)}</h2>
+        <div class="lider">Con ${esc(mio.lider.esposo)} y ${esc(mio.lider.esposa)}</div>
+        <div class="datos">
+          <div class="dato">${I.cal}<div>${pm ? `${esc(DL[fechaObj(pm.fecha).getDay()])} ${esc(fecha(pm.fecha))}` : 'Ya terminaron las reuniones'}<span>${pm ? 'Próxima reunión · ' + esc(horas(pm)) : ''}</span></div></div>
+          <div class="dato">${mio.modalidad === 'Virtual' ? I.video : I.pin}<div>${esc(mio.direccion || lugarTxt(mio))}<span>${esc(mio.modalidad === 'Virtual' ? 'Virtual' : (mio.barrio || 'Dirección'))}</span></div></div>
+        </div>
+        <p class="nota">${I.wa}Los líderes los agregarán al chat de WhatsApp del grupo.</p>
+        <div class="acc"><button class="btn ghost" data-g="${esc(mio.id)}">Ver todas las fechas y detalles</button></div>
+        ${FA().inscripciones === 'abiertas' ? `<p class="hint" style="text-align:center;margin-top:12px">Pueden cambiarse de grupo hasta el ${esc(fecha(FA().limite))}.</p>` : ''}</section>`
+      : (EST.yo.esLider && EST.grupos.some(g => g.soyLider)) ? ''
+      : FA().inscripciones === 'antes' ? `<section class="aviso">${I.cal}<div><b>Pronto podrán inscribirse</b><p>Las inscripciones abren el ${esc(fecha(FA().inscDesde))}. Mientras tanto, ya pueden ver los grupos.</p></div></section>`
+      : FA().inscripciones === 'cerradas' ? `<section class="aviso">${I.candado}<div><b>Las inscripciones cerraron</b><p>Si quieren entrar a un grupo, hablen con los líderes: ellos los pueden agregar.</p></div></section>`
+      : `<section class="aviso">${I.info}<div><b>Elijan su grupo</b><p>Toquen un grupo para ver sus fechas, la dirección e inscribirse. Pueden estar en un grupo por temporada.</p></div></section>`}
+    <div class="secth"><h2 class="serif">Grupos de esta temporada</h2><span>${grupos.length}</span></div>
+    ${grupos.length > 5 ? `<label class="buscar">${I.buscar}<input class="input" id="busca" type="search" placeholder="Buscar por nombre, líderes o barrio" value="${esc(BUSCA)}" aria-label="Buscar grupos"></label>` : ''}
+    ${grupos.length > 1 ? `<div class="filtros" role="group" aria-label="Filtrar">
+      ${[['todos', 'Todos'], ['cupo', 'Con cupo'], ['presencial', 'Presencial'], ['virtual', 'Virtual']].map(([k, n]) => `<button class="chip ${FILTRO === k ? 'on' : ''}" data-f="${k}" aria-pressed="${FILTRO === k}">${n}</button>`).join('')}</div>` : ''}
+    <div class="lista">${
+      !grupos.length ? `<div class="vacio">${I.gente}<b>Aún no hay grupos</b>Los líderes están preparando los grupos de esta temporada. Vuelvan pronto.</div>`
+      : filtrados.length ? filtrados.map(g => tarjeta(g)).join('')
+      : `<div class="vacio"><b>No hay grupos con ese filtro</b><button class="btn ghost" data-f="todos">Ver todos los grupos</button></div>`}</div>`;
+  const busca = $('#busca');
+  if (busca) busca.addEventListener('input', () => { BUSCA = busca.value; const pos = busca.selectionStart; vInicio(); const b = $('#busca'); b.focus(); b.setSelectionRange(pos, pos); });
+}
+$('#vista').addEventListener('click', e => {
+  const g = e.target.closest('[data-g]'); if (g) return abrirDetalle(g.dataset.g);
+  const f = e.target.closest('[data-f]'); if (f) { FILTRO = f.dataset.f; return vInicio(); }
+  if (e.target.closest('[data-crear]')) return abrirForm(null);
+  const ge = e.target.closest('[data-gestion]'); if (ge) return abrirGestion(ge.dataset.gestion);
+  const rv = e.target.closest('[data-revisar]'); if (rv) return dlgRevisar(rv.dataset.revisar, rv.dataset.dec);
+  if (e.target.closest('[data-instalar]')) return dlgInstalar();
+  if (e.target.closest('[data-ocultar-inst]')) { guarda(K_INST, 1); return pintar(); }
+});
+$('#detalle').addEventListener('click', e => { const b = e.target.closest('[data-gestion]'); if (b) abrirGestion(b.dataset.gestion); });
+
+/* ---------- Detalle del grupo (como lo ven las parejas) ---------- */
+function abrirDetalle(id){ ABIERTO.detalle = id; pintarDetalle(); abrirCapa('ovDetalle'); }
+function infoLugar(g){
+  return g.modalidad === 'Virtual'
+    ? `<div class="lugar">${I.video}<div><b>Virtual</b><span>${esc(g.direccion || 'El link lo comparten los líderes')}</span></div></div>`
+    : `<div class="lugar">${I.pin}<div><b>${esc(g.direccion)}</b><span>${esc(g.barrio || '')}</span></div>
+        ${g.direccion ? `<a class="btn ghost sm" href="${esc(mapa(g.direccion + (g.barrio ? ', ' + g.barrio : '')))}" target="_blank" rel="noopener">Ver mapa</a>` : ''}</div>`;
+}
+function pintarDetalle(){
+  const g = grupoPor(ABIERTO.detalle), d = $('#detalle');
+  if (!g) { d.innerHTML = '<div class="vacio" style="margin-top:24px"><b>Este grupo ya no está disponible</b></div>'; return; }
+  const mio = EST.miGrupoId && grupoPor(EST.miGrupoId);
+  const fa = FA();
+  let estado = '', botones = '';
+  if (g.soyLider) {
+    estado = `<div class="estado-box gold">${I.estrella}<div><b>Ustedes lideran este grupo</b><p>${g.aprobacion === 'aprobado' ? 'Así lo ven las parejas.' : 'Las parejas lo verán cuando la coordinación lo apruebe.'}</p></div></div>`;
+    botones = `<button class="btn" data-gestion="${esc(g.id)}">Administrar grupo</button>`;
+  } else if (g.aprobacion !== 'aprobado') {
+    estado = `<div class="estado-box no">${I.sello}<div><b>Grupo sin aprobar</b><p>Las parejas todavía no lo ven.</p></div></div>`;
+  } else if (g.soyMiembro) {
+    const puede = fa.inscripciones === 'abiertas';
+    estado = `<div class="estado-box ok">${I.check}<div><b>Están inscritos en este grupo</b><p>Los líderes los agregarán al chat de WhatsApp del grupo.</p></div></div>`;
+    botones = `<div class="${puede && g.lider.cel ? 'fila2' : 'acciones-in'}">${g.lider.cel ? `<a class="btn ghost" href="${esc(wa(g.lider.cel, 'Hola, somos de su grupo pequeño ' + g.nombre))}" target="_blank" rel="noopener">${I.wa}Escribir a líderes</a>` : ''}
+      ${puede ? '<button class="btn danger" id="bSalir">Salir del grupo</button>' : ''}</div>`;
+  } else if (fa.inscripciones === 'antes' && g.estado !== 'cerrado') {
+    estado = `<div class="estado-box gold">${I.cal}<div><b>Inscripciones abren el ${esc(fecha(fa.inscDesde))}</b><p>Ese día podrán inscribirse en este grupo desde la app.</p></div></div>`;
+  } else if (fa.inscripciones === 'cerradas') {
+    estado = `<div class="estado-box no">${I.candado}<div><b>Las inscripciones y cambios cerraron</b><p>Si quieren entrar a este grupo, hablen con ${esc(pareja(g.lider.esposo, g.lider.esposa))}: ellos los pueden agregar.</p></div></div>`;
+  } else if (g.estado === 'abierto') {
+    botones = `<button class="btn" id="bInscribir">${mio ? 'Cambiarnos a este grupo' : 'Inscribirnos'}</button>`;
+    estado = mio ? `<div class="estado-box no">${I.info}<div><b>Ya están en “${esc(mio.nombre)}”</b><p>Si se cambian, saldrán de ese grupo. Pueden cambiarse hasta el ${esc(fecha(fa.limite))}.</p></div></div>`
+      : `<div class="estado-box gold">${I.cal}<div><b>Revisen las fechas antes de inscribirse</b><p>Pueden inscribirse hasta el ${esc(fecha(fa.limite))}.</p></div></div>`;
+  } else if (g.estado === 'lleno') {
+    estado = `<div class="estado-box no">${I.gente}<div><b>Este grupo está lleno</b><p>Si quieren entrar, hablen con ${esc(pareja(g.lider.esposo, g.lider.esposa))}: ellos pueden agregarlos.</p></div></div>`;
+  } else {
+    estado = `<div class="estado-box no">${I.candado}<div><b>Inscripciones cerradas</b><p>Los líderes cerraron las inscripciones de este grupo.</p></div></div>`;
+  }
+  const n = (g.sesiones || []).length;
+  d.innerHTML = `
+    <div class="hero-img">${arte(g)}</div>
+    <div class="eyebrow" style="margin-top:6px">${esc(EST.temporada ? 'Temporada ' + EST.temporada.nombre : 'Grupo pequeño')}${g.area ? ' · ' + esc(g.area) : ''}</div>
+    <h1 class="serif">${esc(g.nombre)}</h1>
+    <div class="lid">Lo lideran ${esc(g.lider.esposo)} y ${esc(g.lider.esposa)}</div>
+    ${estado}
+    <div class="info">
+      <div><span>Reuniones</span><b>${n} ${n === 1 ? 'fecha' : 'fechas'}</b></div>
+      <div><span>Cupo</span><b>${g.inscritos} de ${g.cupo} parejas</b></div>
+    </div>
+    ${infoLugar(g)}
+    <div class="blk-h"><span>Fechas de reunión</span></div>
+    ${calendarioHTML(g.sesiones)}
+    ${g.descripcion ? `<div class="blk-h"><span>Sobre el grupo</span></div><p class="desc">${esc(g.descripcion)}</p>` : ''}
+    ${botones ? `<div class="acciones"><div class="acciones-in">${botones}</div></div>` : ''}`;
+  $('#ovDetalle .ov-bar h2').textContent = g.nombre;
+  const bi = $('#bInscribir'); if (bi) bi.onclick = () => confirmarInscripcion(g, mio);
+  const bs = $('#bSalir'); if (bs) bs.onclick = async () => {
+    if (!await confirmar({ titulo: '¿Salir del grupo?', texto: `Dejarán de estar en “${g.nombre}”. Pueden volver a inscribirse si aún hay cupo.`, si: 'Sí, salir del grupo', peligro: true })) return;
+    const r = await conCarga(bs, () => api('salir', { grupoId: g.id }));
+    if (r) toast('Salieron del grupo');
+  };
+}
+/* Antes de inscribirse: confirmar que sus datos siguen iguales */
+function confirmarInscripcion(g, mio){
+  const y = EST.yo;
+  abrirDialogo(`<h3>${mio ? 'Cambiarse de grupo' : 'Confirmen sus datos'}</h3>
+    <p class="txt">${mio ? `Saldrán de “${esc(mio.nombre)}” y entrarán a “${esc(g.nombre)}”.` : `Se van a inscribir en “${esc(g.nombre)}”, ${(g.sesiones || []).length} fechas. ¿Sus datos siguen iguales?`}</p>
+    <div class="datos-conf">
+      <div class="r"><span>${esc(y.esposo)}</span><b>${esc(fmtCel(y.cel)) || '—'}</b></div>
+      <div class="r"><span>${esc(y.esposa)}</span><b>${esc(fmtCel(y.cel2)) || '—'}</b></div>
+    </div>
+    <div class="err" id="eIns" role="alert"></div>
+    <div class="botones">
+      <button class="btn" id="dSi">${mio ? 'Sí, cambiarnos' : 'Sí, inscribirnos'}</button>
+      <button class="btn ghost" id="dCel">Cambiamos de celular</button>
+      <button class="link" id="dNo">Cancelar</button>
+    </div>`);
+  $('#dNo').onclick = cerrarDialogo;
+  $('#dCel').onclick = () => dlgCambiarCel(() => confirmarInscripcion(g, mio));
+  $('#dSi').onclick = async () => {
+    const r = await conCarga($('#dSi'), () => api('inscribirse', { grupoId: g.id }), $('#eIns'));
+    if (!r) return;
+    cerrarDialogo();
+    toast(mio ? '¡Listo! Se cambiaron de grupo.' : '¡Listo! Quedaron inscritos.');
+  };
+}
+
+/* ---------- Liderar ---------- */
+function vLiderar(){
+  const mios = EST.grupos.filter(g => g.soyLider), t = EST.temporada, fa = FA();
+  $('#vista').innerHTML = `
+    <section class="temp"><div class="eyebrow">Líderes${EST.yo.area ? ' · ' + esc(EST.yo.area) : ''}</div><h1 class="serif">Sus grupos</h1>
+      <p>${t ? `Temporada ${esc(t.nombre)} · ${esc(rango(t.inicio, t.fin))}` : 'No hay una temporada abierta en el calendario.'}</p></section>
+    ${t ? `<div class="fases">
+        <div class="${fa.puedeCrear ? 'ok' : ''}"><span>Crear grupos</span><b>${fa.crearDesde ? (fa.puedeCrear ? 'Desde el ' : 'Abre el ') + esc(fCorta(fa.crearDesde)) : 'Abierto'}</b></div>
+        <div class="${fa.inscripciones === 'abiertas' ? 'ok' : ''}"><span>Inscripciones</span><b>${fa.inscDesde ? (fa.inscripciones === 'antes' ? 'Abren el ' : 'Desde el ') + esc(fCorta(fa.inscDesde)) : 'Abiertas'}</b></div>
+        <div><span>Cambios hasta</span><b>${esc(fCorta(fa.limite))}</b></div></div>
+      ${fa.puedeCrear || EST.yo.esAdmin || EST.yo.esDirector ? `<button class="btn" data-crear style="margin-bottom:10px">${I.mas}Crear grupo pequeño</button>
+          <p class="hint" style="text-align:center;margin:0 0 24px">${EST.yo.esAdmin || EST.yo.esDirector ? 'Sus grupos se publican de una vez.' : 'La coordinación revisa cada grupo antes de publicarlo.'}</p>`
+        : `<button class="btn" disabled style="margin-bottom:8px">Crear grupo pequeño</button><p class="hint" style="text-align:center;margin:0 0 24px">Podrán crear su grupo a partir del ${esc(fecha(fa.crearDesde))}.</p>`}` : ''}
+    <div class="lista">${mios.length ? mios.map(g => tarjeta(g, `data-gestion="${esc(g.id)}"`)).join('')
+      : t ? `<div class="vacio">${I.estrella}<b>Todavía no tienen grupos</b>Creen su grupo pequeño con sus fechas, dirección y cupo. Cuando la coordinación lo apruebe, las parejas se podrán inscribir.</div>` : ''}</div>`;
+}
+
+/* ---------- Administrar un grupo (líder, coordinador o admin) ---------- */
+function abrirGestion(id){ ABIERTO.gestion = id; pintarGestion(); abrirCapa('ovGestion'); }
+function avisarCoordHTML(g, texto){
+  const cs = g.coordinadores || [];
+  if (!cs.length) return '';
+  return `<div class="coords"><span>${esc(texto)}</span>${cs.map(c => `<a class="btn wa sm" href="${esc(wa(c.cel, `Hola ${c.nombre}, creamos el grupo pequeño “${g.nombre}” en la app de Casa2. ¿Nos ayudan a revisarlo?`))}" target="_blank" rel="noopener">${I.wa}${esc(c.nombre)}</a>`).join('')}</div>`;
+}
+function cajaAprobacion(g){
+  const a = estadoApr(g);
+  if (a === 'pendiente') return `<div class="estado-box gold">${I.sello}<div><b>Esperando aprobación</b><p>La coordinación${g.area ? ' de ' + esc(g.area) : ''} debe aprobarlo. Mientras tanto las parejas no lo ven.</p>${avisarCoordHTML(g, 'Avisarles por WhatsApp:')}</div></div>`;
+  if (a === 'rechazado') return `<div class="estado-box mal">${I.info}<div><b>No fue aprobado</b><p>“${esc(g.nota)}”</p><button class="btn soft sm" id="bCorregir" style="margin-top:12px">Corregir y enviar de nuevo</button></div></div>`;
+  if (a === 'cambios') return `<div class="estado-box gold">${I.sello}<div><b>Sus cambios están en revisión</b><p>Las parejas siguen viendo la versión aprobada hasta que la coordinación apruebe los cambios.</p>${avisarCoordHTML(g, 'Avisarles por WhatsApp:')}</div></div>`;
+  if (g.nota) return `<div class="estado-box no">${I.info}<div><b>Nota de la coordinación</b><p>“${esc(g.nota)}”</p></div></div>`;
+  return '';
+}
+function pintarGestion(){
+  const g = grupoPor(ABIERTO.gestion), d = $('#gestion');
+  if (!g) { d.innerHTML = '<div class="vacio" style="margin-top:24px"><b>Este grupo ya no está disponible</b></div>'; return; }
+  $('#gestionTit').textContent = g.nombre;
+  const m = g.miembros || [], apr = g.aprobacion === 'aprobado', p = proxima(g);
+  d.innerHTML = `
+    <div class="eyebrow" style="margin-top:22px">${p ? 'Próxima: ' + esc(sesCorta(p)) : 'Grupo pequeño'}</div>
+    <h1 class="serif" style="font-size:40px;line-height:1.05;margin:10px 0 4px">${esc(g.nombre)}</h1>
+    <div class="hint" style="margin-top:0">Líderes: ${esc(pareja(g.lider.esposo, g.lider.esposa))}${g.area ? ' · ' + esc(g.area) : ''}</div>
+    ${cajaAprobacion(g)}
+    <div class="stats">
+      <div class="stat"><b>${g.inscritos}</b><span>Inscritas</span></div>
+      <div class="stat"><b>${g.cupo}</b><span>Cupo</span></div>
+      <div class="stat"><b>${(g.sesiones || []).length}</b><span>Fechas</span></div>
+    </div>
+    ${apr ? `<button class="switch" id="tAbierto" role="switch" aria-checked="${g.abierto}">
+      <div><b>Recibir inscripciones</b><span>${g.abierto ? (g.estado === 'lleno' ? 'Abierto, pero el cupo está lleno' : 'Las parejas se pueden inscribir') : 'Nadie más se puede inscribir'}</span></div><i class="tog"></i></button>` : ''}
+    <div class="fila2" style="margin-top:12px">
+      ${apr ? `<button class="btn soft" id="bAgregar">${I.mas}Agregar pareja</button>` : ''}
+      <button class="btn ghost" id="bEditar" ${apr ? '' : 'style="grid-column:1/-1"'}>${I.lapiz}Editar grupo</button>
+    </div>
+    ${m.length ? `<button class="btn ghost" id="bCopiar" style="margin-top:10px">${I.copiar}Copiar celulares para WhatsApp</button>` : ''}
+    ${apr ? `<div class="blk-h"><span>Parejas inscritas · ${m.length}</span></div>
+    <div class="miembros">${m.length ? m.map(x => `<div class="miembro">
+        <div class="n"><span class="ini">${iniciales(x.esposo, x.esposa)}</span><div><b>${esc(x.esposo)}<br>${esc(x.esposa)}</b><span class="tel">${esc(fmtCel(x.cel))}${x.cel2 ? ' · ' + esc(fmtCel(x.cel2)) : ''}</span>${x.fecha ? `<span class="tel">Desde el ${esc(fecha(x.fecha))}</span>` : ''}</div></div>
+        <div class="acc">
+          <a class="btn wa" href="${esc(wa(x.cel))}" target="_blank" rel="noopener">${I.wa}WhatsApp</a>
+          <a class="btn ghost" href="tel:${esc(normCel(x.cel))}">${I.tel}Llamar</a>
+          <button class="btn danger" data-quitar="${esc(x.id)}" data-n="${esc(pareja(x.esposo, x.esposa))}" aria-label="Quitar a ${esc(pareja(x.esposo, x.esposa))}">Quitar</button>
+        </div></div>`).join('')
+      : `<div class="vacio">${I.gente}<b>Todavía no hay parejas</b>Compartan la app con las parejas para que se inscriban, o agréguenlas ustedes.
+          <button class="btn ghost" id="bCompartir">${I.compartir}Compartir la app</button></div>`}</div>` : ''}
+    <div class="blk-h"><span>Fechas de reunión</span></div>
+    ${infoLugar(g)}
+    ${calendarioHTML(g.sesiones)}
+    ${apr ? '<div style="margin-top:24px"><button class="btn ghost" id="bVerComo">Ver el grupo como lo ven las parejas</button></div>' : ''}`;
+  const t = $('#tAbierto'); if (t) t.onclick = async () => {
+    const nuevo = !g.abierto;
+    if (!nuevo && !await confirmar({ titulo: '¿Cerrar inscripciones?', texto: 'Nadie más se podrá inscribir por su cuenta. Ustedes todavía pueden agregar parejas.', si: 'Sí, cerrar inscripciones' })) return;
+    t.setAttribute('aria-checked', nuevo);
+    const r = await conCarga(null, () => api('estadoGrupo', { grupoId: g.id, estado: nuevo ? 'abierto' : 'cerrado' }));
+    if (r) toast(nuevo ? 'Inscripciones abiertas' : 'Inscripciones cerradas'); else t.setAttribute('aria-checked', g.abierto);
+  };
+  const ba = $('#bAgregar'); if (ba) ba.onclick = () => dlgAgregar(g);
+  $('#bEditar').onclick = () => abrirForm(g);
+  const bco = $('#bCorregir'); if (bco) bco.onclick = () => abrirForm(g);
+  const bv = $('#bVerComo'); if (bv) bv.onclick = () => abrirDetalle(g.id);
+  const bc = $('#bCompartir'); if (bc) bc.onclick = compartirApp;
+  const bcp = $('#bCopiar'); if (bcp) bcp.onclick = () => copiar(m.map(x => `${x.esposo}: ${fmtCel(x.cel)}\n${x.esposa}: ${fmtCel(x.cel2)}`).join('\n'), 'Celulares copiados. Péguenlos donde los necesiten.');
+  d.querySelectorAll('[data-quitar]').forEach(b => b.onclick = async () => {
+    if (!await confirmar({ titulo: '¿Quitar a esta pareja?', texto: `${b.dataset.n} saldrán de “${g.nombre}”. Se guarda en su historial.`, si: 'Sí, quitar del grupo', peligro: true })) return;
+    const r = await conCarga(b, () => api('quitarPareja', { grupoId: g.id, parejaId: b.dataset.quitar }));
+    if (r) toast(`${b.dataset.n} salieron del grupo`);
+  });
+}
+function segQuien(id, valor, etiqueta){
+  return `<div class="field"><span>${etiqueta}</span><div class="seg" id="${id}">
+    <button type="button" data-q="esposo" class="${valor === 'esposo' ? 'on' : ''}" aria-pressed="${valor === 'esposo'}">Del esposo</button>
+    <button type="button" data-q="esposa" class="${valor === 'esposa' ? 'on' : ''}" aria-pressed="${valor === 'esposa'}">De la esposa</button></div></div>`;
+}
+function activarSeg(id, alCambiar){
+  $('#' + id).onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return;
+    $('#' + id).querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); alCambiar(b.dataset.q); };
+}
+function campoCel(id, valor){ return `<input class="input" id="${id}" type="tel" inputmode="numeric" placeholder="300 123 4567" maxlength="14" value="${esc(fmtCel(valor || ''))}">`; }
+function formatearCel(id){ const inp = $('#' + id); if (inp) inp.addEventListener('input', () => { const d = soloDig(inp.value).slice(0, 10); inp.value = fmtCel(d) || d; }); }
+function dlgAgregar(g){
+  let quien = 'esposo';
+  abrirDialogo(`<h3>Agregar pareja</h3>
+    <p class="txt">Escriban el celular del esposo o de la esposa. Pueden agregarla aunque el grupo esté lleno, cerrado o haya pasado la fecha límite.</p>
+    <form id="fAg" novalidate>
+      <label class="field"><span>Celular</span><input class="input big" id="agCel" type="tel" inputmode="numeric" placeholder="300 123 4567" maxlength="14"></label>
+      <div id="agDatos" hidden>
+        <p class="hint" style="margin:-6px 0 14px">Esta pareja todavía no está registrada. Completen sus datos:</p>
+        ${segQuien('agQuien', 'esposo', 'Ese celular es')}
+        <label class="field"><span>Nombre completo del esposo</span><input class="input" id="agO" autocapitalize="words"></label>
+        <label class="field"><span>Nombre completo de la esposa</span><input class="input" id="agA" autocapitalize="words"></label>
+        <label class="field"><span id="agOtroL">Celular de la esposa</span>${campoCel('agOtro')}</label>
+      </div>
+      <div class="err" id="eAg" role="alert"></div>
+      <div class="botones"><button class="btn" type="submit">Agregar al grupo</button><button class="link" type="button" id="agNo">Cancelar</button></div>
+    </form>`);
+  const inp = $('#agCel'); setTimeout(() => inp.focus(), 250);
+  formatearCel('agCel'); formatearCel('agOtro');
+  inp.addEventListener('input', () => { $('#agDatos').hidden = true; });
+  activarSeg('agQuien', q => { quien = q; $('#agOtroL').textContent = q === 'esposo' ? 'Celular de la esposa' : 'Celular del esposo'; });
+  $('#agNo').onclick = cerrarDialogo;
+  $('#fAg').onsubmit = async ev => {
+    ev.preventDefault();
+    const cel = normCel(inp.value);
+    if (cel.length !== 10) { $('#eAg').textContent = 'El número debe tener 10 dígitos.'; return; }
+    const datos = { grupoId: g.id, celular: cel };
+    if (!$('#agDatos').hidden) {
+      const otro = normCel($('#agOtro').value);
+      datos.esposo = $('#agO').value.trim(); datos.esposa = $('#agA').value.trim();
+      datos.celEsposo = quien === 'esposo' ? cel : otro; datos.celEsposa = quien === 'esposa' ? cel : otro;
+      if (!datos.esposo || !datos.esposa) { $('#eAg').textContent = 'Escriban los dos nombres.'; return; }
+      if (otro.length !== 10) { $('#eAg').textContent = 'Escriban el otro celular, de 10 dígitos.'; return; }
+    }
+    const r = await conCarga($('#fAg .btn'), () => api('agregarPareja', datos), $('#eAg'));
+    if (!r) return;
+    if (r.necesitaDatos) { $('#agDatos').hidden = false; $('#agO').focus(); return; }
+    cerrarDialogo(); toast(`${r.agregada} quedaron en el grupo`);
+  };
+}
+
+/* ---------- Crear / editar grupo ---------- */
+let FG = null;
+function abrirForm(g){
+  const base = g ? Object.assign({}, g, g.cambios || {}) : null;
+  const t = EST.temporada || {};
+  FG = base ? { id: g.id, nombre: base.nombre, descripcion: base.descripcion, modalidad: base.modalidad, barrio: base.barrio, direccion: base.direccion, cupo: base.cupo,
+               sesiones: (base.sesiones || []).map(s => Object.assign({}, s)), imagenActual: base.imagen, imagen: null, quitarImagen: false, aprobado: g.aprobacion === 'aprobado' }
+       : { nombre: '', descripcion: '', modalidad: 'Presencial', barrio: '', direccion: '', cupo: 8,
+           sesiones: [{ fecha: t.inicio && t.inicio > hoyISO() ? t.inicio : '', inicio: '19:30', fin: '21:00' }], imagen: null };
+  $('#formTit').textContent = g ? 'Editar grupo' : 'Crear grupo pequeño';
+  pintarForm(); abrirCapa('ovForm');
+}
+function filaSesion(s, i){
+  return `<div class="ses" data-i="${i}">
+    <div class="ses-top"><span class="n">${i + 1}</span><input class="input" type="date" data-k="fecha" value="${esc(s.fecha)}" aria-label="Fecha ${i + 1}">
+      <button type="button" class="iconbtn" data-borrar="${i}" aria-label="Quitar fecha ${i + 1}" ${FG.sesiones.length === 1 ? 'disabled' : ''}>${I.x}</button></div>
+    <div class="ses-horas"><label>De<input class="input" type="time" data-k="inicio" value="${esc(s.inicio)}"></label><label>a<input class="input" type="time" data-k="fin" value="${esc(s.fin)}"></label></div>
+  </div>`;
+}
+function pintarForm(){
+  const f = FG, t = EST.temporada || {};
+  const src = f.imagen ? f.imagen.preview : (!f.quitarImagen && f.imagenActual ? imgUrl(f.imagenActual, 1000) : '');
+  $('#formGrupo').innerHTML = `
+    ${f.id && f.aprobado ? `<div class="estado-box gold" style="margin:0 0 20px">${I.sello}<div><b>Este grupo ya está publicado</b><p>${EST.yo.esAdmin || EST.yo.esDirector ? 'Sus cambios se publican de una vez.' : 'Los cambios los revisa la coordinación antes de publicarse. Mientras tanto, las parejas ven la versión actual.'}</p></div></div>` : ''}
+    <label class="field"><span>Foto del grupo <small>(opcional)</small></span>
+      <button type="button" class="foto-pick" id="fFoto">${src ? `<img src="${esc(src)}" alt="Foto del grupo">` : `${I.foto}Agregar una foto`}</button>
+      <input type="file" id="fFile" accept="image/*" hidden></label>
+    ${src ? `<div class="foto-acc" style="margin:-8px 0 18px"><button type="button" class="btn ghost sm" id="fCambiar">Cambiar foto</button><button type="button" class="btn ghost sm" id="fQuitar">Quitar foto</button></div>` : ''}
+    <label class="field"><span>Nombre del grupo</span><input class="input" id="fNombre" maxlength="60" value="${esc(f.nombre)}" placeholder="Ej: Raíces profundas"></label>
+    <label class="field"><span>Descripción <small>(¿para quién es y de qué van a hablar?)</small></span><textarea class="input" id="fDesc" maxlength="800" placeholder="Ej: Para parejas con hijos pequeños. Cada reunión compartimos una comida y hablamos de…">${esc(f.descripcion)}</textarea></label>
+
+    <div class="field"><span>Fechas de reunión</span>
+      <div class="hint" style="margin:-2px 0 12px">Pongan cada fecha en que se van a reunir${t.inicio ? `, entre el ${esc(fecha(t.inicio))} y el ${esc(fecha(t.fin, true))}` : ''}. Si una semana no hay reunión, simplemente no la agreguen.</div>
+      <div class="sesiones" id="fSes">${f.sesiones.map(filaSesion).join('')}</div>
+      <div class="fila2 apilar" style="margin-top:10px">
+        <button type="button" class="btn soft" id="fMas7">${I.mas}Una semana después</button>
+        <button type="button" class="btn ghost" id="fMas0">${I.mas}Otra fecha</button>
+      </div>
+    </div>
+
+    <div class="field"><span>Modalidad</span><div class="seg" id="fMod">${['Presencial', 'Virtual'].map(m => `<button type="button" class="${f.modalidad === m ? 'on' : ''}" data-m="${m}" aria-pressed="${f.modalidad === m}">${m}</button>`).join('')}</div></div>
+    ${f.modalidad === 'Presencial' ? `
+      <label class="field"><span>Dirección exacta</span><input class="input" id="fDir" maxlength="200" value="${esc(f.direccion)}" placeholder="Ej: Calle 147 #12-30, apto 502, Bogotá">
+        <div class="hint">La ven todas las parejas, para que sepan si les queda cerca.</div></label>
+      <label class="field"><span>Barrio</span><input class="input" id="fBarrio" maxlength="60" value="${esc(f.barrio)}" placeholder="Ej: Cedritos"></label>`
+    : `<label class="field"><span>Plataforma <small>(opcional)</small></span><input class="input" id="fDir" maxlength="200" value="${esc(f.direccion)}" placeholder="Ej: Google Meet"><input type="hidden" id="fBarrio" value=""></label>`}
+    <div class="field"><span>Cupo máximo de parejas</span><div class="stepper">
+      <button type="button" id="fMenos" aria-label="Menos">−</button><output id="fCupo">${f.cupo}<small>parejas</small></output><button type="button" id="fMas" aria-label="Más">+</button></div></div>
+    <p class="hint" style="margin:-4px 0 18px">${I.wa.replace('<svg', '<svg style="width:16px;height:16px;vertical-align:-3px;margin-right:4px;color:var(--accent)"')}Cuando tengan sus parejas, desde “Administrar grupo” pueden copiar los celulares para crear el chat de WhatsApp.</p>
+    <div class="err" id="eForm" role="alert"></div>
+    <div class="acciones"><div class="acciones-in"><button class="btn" type="submit">${f.id ? (f.aprobado && !(EST.yo.esAdmin || EST.yo.esDirector) ? 'Enviar cambios a aprobación' : 'Guardar cambios') : (EST.yo.esAdmin || EST.yo.esDirector ? 'Crear grupo' : 'Enviar a aprobación')}</button></div></div>`;
+
+  const leer = () => {
+    f.nombre = $('#fNombre').value; f.descripcion = $('#fDesc').value; f.direccion = $('#fDir').value; f.barrio = $('#fBarrio').value;
+    document.querySelectorAll('#fSes .ses').forEach(el => { const s = f.sesiones[+el.dataset.i]; el.querySelectorAll('[data-k]').forEach(i => s[i.dataset.k] = i.value); });
+  };
+  const elegirFoto = () => $('#fFile').click();
+  $('#fFoto').onclick = elegirFoto; const fc = $('#fCambiar'); if (fc) fc.onclick = elegirFoto;
+  const fq = $('#fQuitar'); if (fq) fq.onclick = () => { leer(); f.imagen = null; f.quitarImagen = true; pintarForm(); };
+  $('#fFile').onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    leer();
+    try { f.imagen = await comprimir(file); f.quitarImagen = false; pintarForm(); } catch (err) { toast(err.message, true); }
+  };
+  const agregarSes = dias => {
+    leer();
+    const u = f.sesiones[f.sesiones.length - 1] || { fecha: '', inicio: '19:30', fin: '21:00' };
+    f.sesiones.push({ fecha: dias && u.fecha ? sumarDias(u.fecha, dias) : '', inicio: u.inicio, fin: u.fin });
+    pintarForm();
+    const ult = document.querySelector('#fSes .ses:last-child'); ult.scrollIntoView({ block: 'center' }); if (!dias || !u.fecha) ult.querySelector('[data-k=fecha]').focus();
+  };
+  $('#fMas7').onclick = () => agregarSes(7);
+  $('#fMas0').onclick = () => agregarSes(0);
+  $('#fSes').onclick = e => { const b = e.target.closest('[data-borrar]'); if (!b || f.sesiones.length === 1) return; leer(); f.sesiones.splice(+b.dataset.borrar, 1); pintarForm(); };
+  $('#fMod').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; leer(); f.modalidad = b.dataset.m; pintarForm(); };
+  $('#fMenos').onclick = () => { f.cupo = Math.max(1, f.cupo - 1); $('#fCupo').firstChild.textContent = f.cupo; };
+  $('#fMas').onclick = () => { f.cupo = Math.min(200, f.cupo + 1); $('#fCupo').firstChild.textContent = f.cupo; };
+  $('#formGrupo').onsubmit = async ev => {
+    ev.preventDefault(); leer();
+    const e = $('#eForm');
+    if (!f.nombre.trim()) { e.textContent = 'Pónganle un nombre al grupo.'; $('#fNombre').focus(); return; }
+    for (let i = 0; i < f.sesiones.length; i++) {
+      const s = f.sesiones[i], n = `La fecha ${i + 1}`;
+      if (!s.fecha) { e.textContent = `${n} no tiene día.`; return; }
+      if (!s.inicio || !s.fin) { e.textContent = `${n} necesita hora de inicio y de fin.`; return; }
+      if (s.fin <= s.inicio) { e.textContent = `${n}: la hora de fin debe ser después de la de inicio.`; return; }
+      if (t.inicio && (s.fecha < t.inicio || s.fecha > t.fin)) { e.textContent = `${n} (${fecha(s.fecha)}) queda fuera de la temporada (${fecha(t.inicio)} a ${fecha(t.fin, true)}).`; return; }
+    }
+    if (f.modalidad === 'Presencial' && !f.direccion.trim()) { e.textContent = 'Escriban la dirección donde se reúnen.'; $('#fDir').focus(); return; }
+    const grupo = { nombre: f.nombre, descripcion: f.descripcion, modalidad: f.modalidad, barrio: f.barrio, direccion: f.direccion, cupo: f.cupo, sesiones: f.sesiones };
+    const imagen = f.imagen ? { data: f.imagen.data, mimeType: f.imagen.mimeType } : null;
+    const r = await conCarga($('#formGrupo [type=submit]'), () => f.id
+      ? api('editarGrupo', { grupoId: f.id, grupo, imagen, quitarImagen: !!f.quitarImagen })
+      : api('crearGrupo', { grupo, imagen }), e);
+    if (!r) return;
+    history.back();
+    if (!f.id) {
+      toast(r.aprobado ? '¡Grupo creado y publicado!' : '¡Grupo enviado! La coordinación lo va a revisar.');
+      TAB = 'liderar'; pintar(); setTimeout(() => abrirGestion(r.grupoId), 320);
+    } else toast(r.enRevision ? 'Cambios enviados a aprobación' : 'Cambios guardados');
+  };
+}
+function comprimir(file, max = 1200, q = .82){
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const r = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const data = c.toDataURL('image/jpeg', q); URL.revokeObjectURL(url);
+      res({ data: data.split(',')[1], mimeType: 'image/jpeg', preview: data });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('No pudimos abrir esa foto. Prueben con otra.')); };
+    img.src = url;
+  });
+}
+
+/* ---------- Ficha completa de un grupo (coordinación y admin) ---------- */
+function fichaGrupo(g, op){
+  op = op || {};
+  const fila = (k, val) => val ? `<div class="r"><span>${k}</span><b>${val}</b></div>` : '';
+  const a = estadoApr(g);
+  return `<div class="ficha">
+      ${fila('Líderes', `${esc(g.lider.esposo)}<br>${esc(g.lider.esposa)}`)}
+      ${fila('Celulares', [g.lider.cel, g.lider.cel2].filter(Boolean).map(c => `<a href="${esc(wa(c))}" target="_blank" rel="noopener">${esc(fmtCel(c))}</a>`).join('<br>'))}
+      ${fila('Área', esc(g.area))}
+      ${fila(g.modalidad === 'Virtual' ? 'Virtual' : 'Dirección', esc(g.direccion || g.modalidad) + (g.barrio ? `<br><small>${esc(g.barrio)}</small>` : ''))}
+      ${fila('Cupo', `${g.inscritos} de ${g.cupo} parejas`)}
+      ${fila('Aprobación', { aprobado: 'Aprobado', pendiente: 'Esperando aprobación', rechazado: 'No aprobado', cambios: 'Aprobado · cambios en revisión' }[a])}
+      ${op.inscripciones !== false ? fila('Inscripciones', g.abierto ? 'Abiertas' : 'Cerradas por los líderes') : ''}
+      ${fila('Creado', esc(fecha(g.creado, true)))}
+    </div>
+    ${g.nota ? `<p class="hint">Nota de la coordinación: “${esc(g.nota)}”</p>` : ''}
+    ${g.descripcion ? `<p class="desc" style="font-size:15px;margin-top:12px">${esc(g.descripcion)}</p>` : ''}
+    <div class="sub">Fechas · ${(g.sesiones || []).length}</div>
+    ${calendarioHTML(g.sesiones)}
+    ${op.miembros !== false ? `<div class="sub">Parejas inscritas · ${(g.miembros || []).length}</div>
+      ${(g.miembros || []).map(m => `<div class="mini"><div><b>${esc(m.esposo)} y ${esc(m.esposa)}</b><span>${esc(fmtCel(m.cel))}${m.cel2 ? ' · ' + esc(fmtCel(m.cel2)) : ''}${m.fecha ? ' · desde el ' + esc(fecha(m.fecha)) : ''}</span></div><a href="${esc(wa(m.cel))}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.wa}</a></div>`).join('') || '<div class="mini"><span class="hint" style="margin:0">Sin parejas inscritas</span></div>'}` : ''}`;
+}
+
+/* ---------- Coordinar: aprobar grupos ---------- */
+const CAMPOS_TXT = { nombre: 'Nombre', descripcion: 'Descripción', imagen: 'Foto', modalidad: 'Modalidad', barrio: 'Barrio', direccion: 'Dirección', sesiones: 'Fechas', cupo: 'Cupo' };
+function cambiosDe(g){
+  if (!g.cambios) return [];
+  return Object.keys(CAMPOS_TXT).filter(k => JSON.stringify(g.cambios[k] ?? '') !== JSON.stringify(g[k] ?? '')).map(k => CAMPOS_TXT[k]);
+}
+function vCoordinar(){
+  const y = EST.yo, pend = porAprobar();
+  const area = y.esAdmin || y.esDirector ? 'todas las áreas' : (y.coordina || []).join(', ');
+  const deArea = EST.grupos.filter(g => g.deMiArea && !g.puedoAprobar && g.aprobacion === 'aprobado');
+  const rech = EST.grupos.filter(g => g.deMiArea && g.aprobacion === 'rechazado');
+  $('#vista').innerHTML = `
+    <section class="temp"><div class="eyebrow">Coordinación · ${esc(area)}</div><h1 class="serif">Aprobar grupos</h1>
+      <p>Revisen cada grupo antes de que las parejas lo vean. Si algo no está bien, devuélvanlo con una nota para que el líder lo corrija.</p></section>
+    <div class="blk-h"><span>Por aprobar · ${pend.length}</span></div>
+    <div class="hist">${pend.length ? pend.map(g => {
+      const v = g.cambios ? Object.assign({}, g, g.cambios) : g, cs = cambiosDe(g);
+      return `<article class="rev">
+        <div class="rev-h"><span class="pill ${g.cambios ? 'espera' : 'nuevo'}"><i></i>${g.cambios ? 'Cambios a un grupo publicado' : 'Grupo nuevo'}</span><span class="hint" style="margin:0">${esc(g.area || 'Sin área')}</span></div>
+        <div class="gimg rev-img">${arte(v)}</div>
+        <h3 class="serif">${esc(v.nombre)}</h3>
+        ${cs.length ? `<p class="cambio">Cambió: <b>${esc(cs.join(', '))}</b>${g.cambios.nombre !== g.nombre ? ` · antes se llamaba “${esc(g.nombre)}”` : ''}</p>` : ''}
+        ${fichaGrupo(v, { miembros: false, inscripciones: false })}
+        <div class="fila2" style="margin-top:16px">
+          <button class="btn danger" data-revisar="${esc(g.id)}" data-dec="rechazar">Devolver</button>
+          <button class="btn" data-revisar="${esc(g.id)}" data-dec="aprobar">${I.check}Aprobar</button>
+        </div></article>`;
+    }).join('') : `<div class="vacio">${I.check}<b>No hay grupos por aprobar</b>Cuando un líder cree o cambie un grupo, aparecerá aquí.</div>`}</div>
+    ${rech.length ? `<div class="blk-h"><span>Devueltos al líder · ${rech.length}</span></div>
+      <div class="hist">${rech.map(g => `<details class="adm"><summary><span class="ini">${esc((g.nombre[0] || '').toUpperCase())}</span><div><b>${esc(g.nombre)}</b><span>${esc(pareja(g.lider.esposo, g.lider.esposa))} · esperando corrección</span></div>${I.chev}</summary><div class="in">${fichaGrupo(g, { miembros: false })}</div></details>`).join('')}</div>` : ''}
+    <div class="blk-h"><span>Grupos publicados · ${deArea.length}</span></div>
+    <div class="hist">${deArea.length ? deArea.map(g => `<details class="adm"><summary><span class="ini">${esc((g.nombre[0] || '').toUpperCase())}</span><div><b>${esc(g.nombre)}</b><span>${esc(pareja(g.lider.esposo, g.lider.esposa))} · ${g.inscritos}/${g.cupo} parejas</span></div>${I.chev}</summary>
+        <div class="in">${fichaGrupo(g)}<button class="btn ghost sm" data-gestion="${esc(g.id)}" style="width:100%;margin-top:14px">Administrar este grupo</button></div></details>`).join('')
+      : '<div class="vacio"><b>Todavía no hay grupos publicados</b></div>'}</div>`;
+}
+function dlgRevisar(id, dec){
+  const g = grupoPor(id); if (!g) return;
+  const aprobar = dec === 'aprobar';
+  abrirDialogo(`<h3>${aprobar ? 'Aprobar grupo' : 'Devolver al líder'}</h3>
+    <p class="txt">${aprobar ? `“${esc((g.cambios || g).nombre)}” ${g.cambios ? 'se actualizará' : 'quedará publicado'} y las parejas lo verán en la app.` : `Escriban qué deben corregir ${esc(pareja(g.lider.esposo, g.lider.esposa))}. Lo verán en la app.`}</p>
+    <form id="fRev" novalidate>
+      <label class="field"><span>${aprobar ? 'Nota para los líderes <small>(opcional)</small>' : '¿Qué deben corregir?'}</span><textarea class="input" id="revNota" maxlength="400" placeholder="${aprobar ? 'Ej: ¡Qué buen grupo!' : 'Ej: Falta poner a qué parejas está dirigido el grupo.'}"></textarea></label>
+      <div class="err" id="eRev" role="alert"></div>
+      <div class="botones"><button class="btn ${aprobar ? '' : 'danger'}" type="submit">${aprobar ? 'Sí, aprobar' : 'Devolver con esta nota'}</button><button class="link" type="button" id="revNo">Cancelar</button></div>
+    </form>`);
+  $('#revNo').onclick = cerrarDialogo;
+  $('#fRev').onsubmit = async ev => {
+    ev.preventDefault();
+    const nota = $('#revNota').value.trim();
+    if (!aprobar && !nota) { $('#eRev').textContent = 'Escriban qué deben corregir.'; return; }
+    const r = await conCarga($('#fRev .btn'), () => api('revisarGrupo', { grupoId: id, decision: dec, nota }), $('#eRev'));
+    if (!r) return;
+    const l = r.lider || {}, nombre = (g.cambios || g).nombre;
+    const msg = aprobar ? `Hola ${primer(l.esposo)} y ${primer(l.esposa)}, aprobamos su grupo “${nombre}” en la app de Casa2. ¡Ya las parejas se pueden inscribir!`
+                        : `Hola ${primer(l.esposo)} y ${primer(l.esposa)}, revisamos su grupo “${nombre}” en la app de Casa2. Les dejamos una nota para corregir: ${nota}`;
+    abrirDialogo(`<h3>${aprobar ? '¡Grupo aprobado!' : 'Grupo devuelto'}</h3>
+      <p class="txt">¿Les avisan a ${esc(pareja(l.esposo, l.esposa))} por WhatsApp?</p>
+      <div class="botones">${l.cel ? `<a class="btn wa" href="${esc(wa(l.cel, msg))}" target="_blank" rel="noopener">${I.wa}Avisar a ${esc(primer(l.esposo))}</a>` : ''}
+        ${l.cel2 ? `<a class="btn wa" href="${esc(wa(l.cel2, msg))}" target="_blank" rel="noopener">${I.wa}Avisar a ${esc(primer(l.esposa))}</a>` : ''}
+        <button class="btn ghost" id="revOk">Listo</button></div>`);
+    $('#revOk').onclick = cerrarDialogo;
+  };
+}
+
+/* ---------- Historial ---------- */
+function vHistorial(){
+  const h = EST.historial || { participe: [], lidere: [] };
+  const item = (x, lid) => `<div class="hitem"><div class="t">Temporada ${esc(x.temporada)}</div>
+    <h3>${esc(x.grupo)}</h3>
+    ${lid ? `<p>Ustedes lideraron este grupo · ${x.miembros.length} ${x.miembros.length === 1 ? 'pareja' : 'parejas'}</p>` : (x.lider ? `<p>Con ${esc(x.lider)}</p>` : '')}
+    <div class="f">${esc(rango(x.inicio, x.fin))}${x.sesiones ? ` · ${x.sesiones} reuniones` : ''}</div>
+    ${lid && x.miembros.length ? `<ul>${x.miembros.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}</div>`;
+  $('#vista').innerHTML = `
+    <section class="temp"><div class="eyebrow">Su camino en Casa2</div><h1 class="serif">Historial</h1><p>Los grupos de temporadas anteriores quedan guardados aquí.</p></section>
+    ${h.lidere.length ? `<div class="blk-h"><span>Grupos que lideraron</span></div><div class="hist">${h.lidere.map(x => item(x, true)).join('')}</div>` : ''}
+    ${h.participe.length ? `<div class="blk-h"><span>Grupos en los que estuvieron</span></div><div class="hist">${h.participe.map(x => item(x, false)).join('')}</div>` : ''}
+    ${!h.lidere.length && !h.participe.length ? `<div class="vacio">${I.hist}<b>Todavía no hay historial</b>Cuando termine esta temporada, su grupo quedará guardado aquí.</div>` : ''}`;
+}
+
+/* ---------- Admin ---------- */
+function vAdmin(){
+  const a = EST.admin, t = EST.temporada, v = $('#vista');
+  if (!a) { v.innerHTML = ''; return; }
+  if (!ADM_TEMP) ADM_TEMP = t ? t.id : (a.temporadas.slice(-1)[0] || {}).id;
+  if (!ADM_TEMP) { v.innerHTML = `<section class="temp"><div class="eyebrow">Administración</div><h1 class="serif">Panorama</h1></section><div class="vacio"><b>No hay temporadas en el calendario</b></div>`; return; }
+  const esActual = t && ADM_TEMP === t.id;
+  const datos = ADM_DATOS && ADM_DATOS.temporadaId === ADM_TEMP ? ADM_DATOS : null;
+  const todos = esActual ? EST.grupos : (datos && datos.grupos);
+  const fa = esActual ? t.fases : (datos && datos.fases);
+  const temp = a.temporadas.find(x => x.id === ADM_TEMP) || {};
+  const sel = `<label class="field"><span>Temporada</span><select class="input" id="admTemp">${a.temporadas.slice().reverse().map(x => `<option value="${esc(x.id)}" ${x.id === ADM_TEMP ? 'selected' : ''}>${esc(x.nombre)}${t && x.id === t.id ? ' (actual)' : ' · ' + esc(fecha(x.inicio, true))}</option>`).join('')}</select></label>`;
+  if (!todos || !fa) {
+    v.innerHTML = `<section class="temp"><div class="eyebrow">Administración</div><h1 class="serif">Panorama</h1></section>${sel}<div class="spin"></div>`;
+    $('#admTemp').onchange = cambiaTemp;
+    conCarga(null, () => api('adminTemporada', { temporadaId: ADM_TEMP })).then(r => { if (r && TAB === 'admin') { ADM_DATOS = r; vAdmin(); } });
+    return;
+  }
+  const grupos = todos.filter(g => g.aprobacion === 'aprobado');
+  const otros = todos.filter(g => g.aprobacion !== 'aprobado');
+  const inscritas = grupos.reduce((n, g) => n + g.inscritos, 0);
+  const cupo = grupos.reduce((n, g) => n + g.cupo, 0);
+  const lideres = new Set(grupos.map(g => g.lider.esposo + g.lider.esposa)).size;
+  const reuniones = grupos.reduce((n, g) => n + (g.sesiones || []).length, 0);
+  const detalle = g => `<details class="adm"><summary><span class="ini">${esc((g.nombre[0] || '').toUpperCase())}</span><div><b>${esc(g.nombre)}</b><span>${esc(pareja(g.lider.esposo, g.lider.esposa))}${g.area ? ' · ' + esc(g.area) : ''} · ${g.inscritos}/${g.cupo}${g.estado === 'cerrado' ? ' · cerrado' : ''}</span></div>${I.chev}</summary>
+      <div class="in">${fichaGrupo(g)}${esActual ? `<button class="btn ghost sm" data-gestion="${esc(g.id)}" style="width:100%;margin-top:14px">Administrar este grupo</button>` : ''}</div></details>`;
+  v.innerHTML = `
+    <section class="temp"><div class="eyebrow">Administración</div><h1 class="serif">Panorama</h1></section>
+    ${sel}
+    <p class="hint" style="margin:-8px 0 18px">${esc(temp.nombre || '')} · ${esc(rango(temp.inicio, temp.fin))}</p>
+    <div class="stats s4">
+      <div class="stat"><b>${grupos.length}</b><span>Grupos publicados</span></div>
+      <div class="stat"><b>${lideres}</b><span>Parejas líderes</span></div>
+      <div class="stat"><b>${inscritas}</b><span>Parejas inscritas</span></div>
+      <div class="stat"><b>${esActual ? a.sinGrupo.length : Math.max(0, cupo - inscritas)}</b><span>${esActual ? 'Sin grupo' : 'Cupos que sobraron'}</span></div>
+      <div class="stat"><b>${reuniones}</b><span>Reuniones en total</span></div>
+      <div class="stat"><b>${otros.length}</b><span>Sin aprobar</span></div>
+    </div>
+
+    <details class="adm" id="admFechas" ${esActual ? 'open' : ''}><summary><div><b>Fechas de la temporada</b><span>${esc(lineaInsc(fa))}</span></div>${I.chev}</summary>
+      <form class="in" id="fFechas" novalidate>
+        <label class="field"><span>Los líderes pueden crear grupos desde</span><input class="input" type="date" id="fdCrear" value="${esc(fa.crearDesde || '')}"></label>
+        <label class="field"><span>Las parejas se pueden inscribir desde</span><input class="input" type="date" id="fdDesde" value="${esc(fa.inscDesde || '')}"></label>
+        <label class="field"><span>Inscripciones y cambios hasta</span><input class="input" type="date" id="fdHasta" value="${esc(fa.inscHasta || '')}">
+          <div class="hint">Después de esta fecha nadie se inscribe ni se cambia solo. Los líderes, coordinadores y ustedes sí pueden agregar o quitar parejas. Si la dejan vacía, es el último día de la temporada.</div></label>
+        <div class="err" id="eFechas" role="alert"></div>
+        <button class="btn" type="submit">Guardar fechas</button>
+      </form></details>
+
+    ${esActual ? `<button class="btn soft" data-crear style="margin-top:14px">${I.mas}Crear grupo pequeño</button>` : ''}
+    ${todos.length ? `<button class="btn ghost" id="bExport" style="margin-top:10px">${I.copiar}Copiar todo para Sheets</button>` : ''}
+
+    <div class="blk-h"><span>Grupos publicados · ${grupos.length}</span></div>
+    <div class="hist">${grupos.length ? grupos.map(detalle).join('') : '<div class="vacio"><b>No hay grupos publicados en esta temporada</b></div>'}</div>
+    ${otros.length ? `<div class="blk-h"><span>Sin aprobar · ${otros.length}</span></div><div class="hist">${otros.map(detalle).join('')}</div>` : ''}
+
+    ${esActual ? `<div class="blk-h"><span>Parejas sin grupo · ${a.sinGrupo.length}</span></div>
+      <p class="hint" style="margin:-4px 0 14px">Parejas registradas en la app que no están en ningún grupo de esta temporada. Escríbanles o llámenlas para acompañarlas.</p>
+      <div class="miembros">${a.sinGrupo.length ? a.sinGrupo.map(x => `<div class="miembro">
+        <div class="n"><span class="ini">${iniciales(x.esposo, x.esposa)}</span><div><b>${esc(x.esposo)}<br>${esc(x.esposa)}</b><span class="tel">${esc(fmtCel(x.cel))}${x.cel2 ? ' · ' + esc(fmtCel(x.cel2)) : ''}</span></div></div>
+        <div class="acc"><a class="btn wa" href="${esc(wa(x.cel, 'Hola ' + primer(x.esposo) + ' y ' + primer(x.esposa) + ', les escribimos de Casa2.'))}" target="_blank" rel="noopener">${I.wa}WhatsApp</a><a class="btn ghost" href="tel:${esc(normCel(x.cel))}">${I.tel}Llamar</a></div></div>`).join('')
+        : `<div class="vacio">${I.check}<b>Todas las parejas tienen grupo</b></div>`}</div>
+      <p class="hint" style="margin-top:16px">${a.totalParejas} parejas registradas en la app.</p>` : ''}`;
+
+  $('#admTemp').onchange = cambiaTemp;
+  $('#fFechas').onsubmit = async ev => {
+    ev.preventDefault();
+    const r = await conCarga($('#fFechas .btn'), () => api('guardarFechas', { temporadaId: ADM_TEMP, crearDesde: $('#fdCrear').value, inscDesde: $('#fdDesde').value, inscHasta: $('#fdHasta').value }), $('#eFechas'));
+    if (!r) return;
+    if (!esActual) { ADM_DATOS = Object.assign({}, ADM_DATOS, { fases: r.fases }); vAdmin(); }
+    toast('Fechas guardadas');
+  };
+  const bx = $('#bExport'); if (bx) bx.onclick = () => {
+    const filas = [['Temporada', 'Grupo', 'Área', 'Aprobación', 'Líder esposo', 'Líder esposa', 'Cel. líder esposo', 'Cel. líder esposa', 'Modalidad', 'Dirección', 'Barrio', 'Fechas', 'Cupo', 'Esposo', 'Esposa', 'Cel. esposo', 'Cel. esposa', 'Inscritos desde']];
+    todos.forEach(g => {
+      const ses = (g.sesiones || []).map(s => `${s.fecha} ${s.inicio}-${s.fin}`).join(' | ');
+      const base = [temp.nombre, g.nombre, g.area, estadoApr(g), g.lider.esposo, g.lider.esposa, fmtCel(g.lider.cel), fmtCel(g.lider.cel2), g.modalidad, g.direccion, g.barrio, ses, g.cupo];
+      const ms = g.miembros || [];
+      if (!ms.length) filas.push(base.concat(['', '', '', '', '']));
+      ms.forEach(m => filas.push(base.concat([m.esposo, m.esposa, fmtCel(m.cel), fmtCel(m.cel2), m.fecha])));
+    });
+    copiar(filas.map(f => f.map(c => String(c ?? '').replace(/[\t\n]/g, ' ')).join('\t')).join('\n'), 'Copiado. Péguenlo en una hoja de Google Sheets.');
+  };
+}
+function cambiaTemp(e){ ADM_TEMP = e.target.value; ADM_DATOS = null; vAdmin(); }
+async function copiar(texto, msg){
+  try { await navigator.clipboard.writeText(texto); toast(msg); return; } catch (e) {}
+  const ta = document.createElement('textarea'); ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast(msg); } catch (e) { toast('No se pudo copiar en este navegador.', true); }
+  ta.remove();
+}
+
+/* =========================================================
+   PERFIL, INSTALAR, CAMBIAR CELULAR
+   ========================================================= */
+$('#btnPerfil').onclick = () => {
+  const y = EST.yo;
+  const roles = [y.esAdmin && 'Administradores', y.esDirector && 'Directores', ...(y.coordina || []).map(a => 'Coordinan ' + a), y.esLider && y.area && !(y.coordina || []).length && 'Líderes ' + y.area].filter(Boolean);
+  abrirDialogo(`<div class="perfil-h"><span class="avatar">${iniciales(y.esposo, y.esposa)}</span><div><b>${esc(pareja(y.esposo, y.esposa))}</b><span>Pareja ${esc(y.id)}</span></div></div>
+    <div class="datos-conf">
+      <div class="r"><span>${esc(y.esposo)}</span><b>${esc(fmtCel(y.cel)) || '—'}</b></div>
+      <div class="r"><span>${esc(y.esposa)}</span><b>${esc(fmtCel(y.cel2)) || '—'}</b></div>
+    </div>
+    ${roles.length ? `<div class="roles">${roles.map(r => `<span>${esc(r)}</span>`).join('')}</div>` : ''}
+    <div class="botones">
+      ${!esInstalada() ? `<button class="btn soft" id="pInst">${I.descargar}Instalar la app en el celular</button>` : ''}
+      <button class="btn ghost" id="pCel">${I.tel}Cambiamos de celular</button>
+      <button class="btn ghost" id="pComp">${I.compartir}Compartir la app</button>
+      <button class="btn danger" id="pSalir">Cerrar sesión</button>
+    </div>`);
+  const pi = $('#pInst'); if (pi) pi.onclick = () => dlgInstalar();
+  $('#pCel').onclick = () => dlgCambiarCel();
+  $('#pComp').onclick = () => { cerrarDialogo(); compartirApp(); };
+  $('#pSalir').onclick = async () => { if (await confirmar({ titulo: '¿Cerrar sesión?', texto: 'Para volver a entrar solo necesitan el celular de cualquiera de los dos.', si: 'Sí, cerrar sesión' })) cerrarSesion(); };
+};
+function dlgCambiarCel(despues){
+  let quien = 'esposo';
+  abrirDialogo(`<h3>Cambiamos de celular</h3>
+    <p class="txt">Su grupo y su historial se mantienen.</p>
+    <form id="fCC" novalidate>
+      ${segQuien('ccQuien', 'esposo', '¿Quién cambió de número?')}
+      <label class="field"><span>Número nuevo</span><input class="input big" id="ccCel" type="tel" inputmode="numeric" placeholder="300 123 4567" maxlength="14"></label>
+      <div class="err" id="eCC" role="alert"></div>
+      <div class="botones"><button class="btn" type="submit">Guardar número</button><button class="link" type="button" id="ccNo">Cancelar</button></div>
+    </form>`);
+  formatearCel('ccCel'); activarSeg('ccQuien', q => quien = q);
+  $('#ccNo').onclick = () => despues ? despues() : cerrarDialogo();
+  $('#fCC').onsubmit = async ev => {
+    ev.preventDefault();
+    const cel = normCel($('#ccCel').value);
+    if (cel.length !== 10) { $('#eCC').textContent = 'El número debe tener 10 dígitos.'; return; }
+    const r = await conCarga($('#fCC .btn'), () => api('cambiarCelular', { parejaId: EST.yo.id, quien, celular: cel }), $('#eCC'));
+    if (!r) return;
+    toast('Número actualizado');
+    despues ? despues() : cerrarDialogo();
+  };
+}
+
+let PROMPT_INST = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); PROMPT_INST = e; if (!$('#app').hidden && TAB === 'inicio') pintar(); });
+window.addEventListener('appinstalled', () => { PROMPT_INST = null; guarda(K_INST, 1); toast('¡App instalada!'); });
+const esInstalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const esIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function bannerInstalar(){
+  if (esInstalada() || lee(K_INST)) return '';
+  return `<div class="instalar"><img src="img/icon-192.png" alt=""><div><b>Instalen la app</b><span>Ábranla como cualquier app</span></div>
+    <button class="btn sm" data-instalar>Instalar</button><button class="x" data-ocultar-inst aria-label="Ocultar">${I.x}</button></div>`;
+}
+const esAndroid = () => /android/i.test(navigator.userAgent);
+function dlgInstalar(so){
+  if (!so && PROMPT_INST) {   // Android con Chrome: la app se instala con un toque
+    PROMPT_INST.prompt();
+    PROMPT_INST.userChoice.then(r => { PROMPT_INST = null; if (r.outcome === 'accepted') guarda(K_INST, 1); pintar(); });
+    return;
+  }
+  so = so || (esIOS() ? 'ios' : esAndroid() ? 'android' : 'ios');
+  const share = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+  const pasos = so === 'ios'
+    ? `<p class="txt">Ábranla en <b>Safari</b> (no funciona desde Instagram ni desde WhatsApp).</p>
+       <ol class="pasos"><li><span>Toquen el botón Compartir ${share} en la barra de Safari</span></li><li><span>Bajen y toquen <b>“Agregar a inicio”</b></span></li><li><span>Toquen <b>“Agregar”</b></span></li></ol>`
+    : `<p class="txt">Ábranla en <b>Chrome</b>.</p>
+       <ol class="pasos"><li><span>Toquen los tres puntos <b>⋮</b> arriba a la derecha</span></li><li><span>Toquen <b>“Instalar app”</b> o <b>“Agregar a la pantalla principal”</b></span></li><li><span>Confirmen con <b>“Instalar”</b></span></li></ol>`;
+  abrirDialogo(`<h3>Instalar la app</h3>
+    <div class="seg" style="margin:6px 0 18px" role="tablist">
+      <button class="${so === 'ios' ? 'on' : ''}" data-so="ios" role="tab" aria-selected="${so === 'ios'}">iPhone</button>
+      <button class="${so === 'android' ? 'on' : ''}" data-so="android" role="tab" aria-selected="${so === 'android'}">Android</button></div>
+    ${pasos}
+    <p class="hint" style="margin-bottom:16px">Quedará el ícono de Casa2 con sus otras apps, y abrirá a pantalla completa. No se descarga de la App Store ni de Play Store.</p>
+    <div class="botones"><button class="btn" id="iOk">Entendido</button></div>`);
+  document.querySelectorAll('[data-so]').forEach(b => b.onclick = () => dlgInstalar(b.dataset.so));
+  $('#iOk').onclick = cerrarDialogo;
+}
+async function compartirApp(){
+  const url = location.origin + location.pathname, texto = 'Inscríbanse a los grupos pequeños de Casa2 desde esta app:';
+  if (navigator.share) { try { await navigator.share({ title: 'Grupos Casa2', text: texto, url }); } catch (e) {} return; }
+  location.href = 'https://wa.me/?text=' + encodeURIComponent(texto + ' ' + url);
+}
+
+/* =========================================================
+   CAPAS (pantallas encima), DIÁLOGOS Y BOTÓN ATRÁS
+   ========================================================= */
+function abrirCapa(id){
+  const el = document.getElementById(id);
+  // Si esa pantalla es justo la de abajo, se vuelve a ella en vez de abrir otra encima
+  if (PILA[PILA.length - 2] === id) { history.back(); el.scrollTop = 0; return; }
+  if (PILA.includes(id)) return;
+  PILA.push(id); history.pushState({ capa: id }, '');
+  el.style.zIndex = 50 + PILA.length;
+  el.scrollTop = 0; el.classList.add('open'); document.body.style.overflow = 'hidden';
+}
+function cerrarCapa(id){
+  const el = document.getElementById(id); el.classList.remove('open');
+  if (id === 'ovDetalle') ABIERTO.detalle = null;
+  if (id === 'ovGestion') ABIERTO.gestion = null;
+  if (!PILA.length) document.body.style.overflow = '';
+}
+function repintarEncima(){
+  if (ABIERTO.detalle && PILA.includes('ovDetalle')) pintarDetalle();
+  if (ABIERTO.gestion && PILA.includes('ovGestion')) pintarGestion();
+}
+document.querySelectorAll('[data-atras]').forEach(b => b.onclick = () => history.back());
+let DLG_ABIERTO = false, DLG_RESOLVER = null;
+function abrirDialogo(html){
+  $('#dlgCont').innerHTML = html;
+  if (DLG_CERRANDO) DLG_REABRIR = true;   // se estaba cerrando y se abre otro: se mantiene abierto
+  else if (!DLG_ABIERTO) { DLG_ABIERTO = true; history.pushState({ dlg: 1 }, ''); }
+  $('#dlg').classList.add('open'); $('#dlgFondo').classList.add('open');
+  if (DLG_RESOLVER) { const r = DLG_RESOLVER; DLG_RESOLVER = null; r(false); }
+}
+let DLG_CERRANDO = false, DLG_REABRIR = false;
+function cerrarDialogo(){ if (DLG_ABIERTO && !DLG_CERRANDO) { DLG_CERRANDO = true; history.back(); } }
+function ocultarDialogo(){
+  DLG_ABIERTO = false; DLG_CERRANDO = false; $('#dlg').classList.remove('open'); $('#dlgFondo').classList.remove('open');
+  if (DLG_RESOLVER) { const r = DLG_RESOLVER; DLG_RESOLVER = null; r(false); }
+}
+$('#dlgFondo').onclick = cerrarDialogo;
+window.addEventListener('popstate', () => {
+  if (DLG_ABIERTO) {
+    if (DLG_REABRIR) { DLG_REABRIR = false; DLG_CERRANDO = false; history.pushState({ dlg: 1 }, ''); return; }
+    return ocultarDialogo();
+  }
+  const id = PILA.pop(); if (id) cerrarCapa(id);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && (DLG_ABIERTO || PILA.length)) history.back(); });
+function confirmar({ titulo, texto, si, peligro }){
+  return new Promise(res => {
+    abrirDialogo(`<h3>${esc(titulo)}</h3><p class="txt">${esc(texto)}</p>
+      <div class="botones"><button class="btn ${peligro ? 'danger' : ''}" id="cSi">${esc(si)}</button><button class="btn ghost" id="cNo">Cancelar</button></div>`);
+    DLG_RESOLVER = res;
+    $('#cSi').onclick = () => { DLG_RESOLVER = null; res(true); cerrarDialogo(); };
+    $('#cNo').onclick = () => cerrarDialogo();
+  });
+}
+
+/* =========================================================
+   ARRANQUE
+   ========================================================= */
+async function iniciar(){
+  if (DEMO) {
+    $('#demoBar').hidden = false;
+    await new Promise((ok, mal) => { let n = 0; ['demo/gas-mock.js', 'demo/servidor.js'].forEach(src => {
+      const s = document.createElement('script'); s.src = src; s.async = false; s.onload = () => ++n === 2 && ok(); s.onerror = mal; document.body.appendChild(s); }); });
+    demoSembrar();
+    const CELS = { pareja: '3124445566', lider: '3204567890', coord: '3165554433', admin: '3001234567' };
+    const NOMBRE = { pareja: 'pareja inscrita (Felipe y Ana María)', lider: 'líderes Jr (Juan Camilo y Laura)', coord: 'Coord Jr (Esteban y Mónica)', admin: 'admin (Andrés y Carolina, Directores)' };
+    const marcar = r => document.querySelectorAll('[data-rol]').forEach(b => b.classList.toggle('on', b.dataset.rol === r));
+    $('#demoBar').addEventListener('click', async e => {
+      const b = e.target.closest('[data-rol]'); if (!b) return;
+      const r = b.dataset.rol;
+      while (PILA.length) { const id = PILA.pop(); cerrarCapa(id); }
+      if (DLG_ABIERTO) ocultarDialogo();
+      if (r === 'reset') { demoReiniciar(); cerrarSesion(true); marcar(''); return toast('Demo reiniciada'); }
+      cerrarSesion(true); marcar(r);
+      if (r === 'nueva') { PASO = { cel: '35' + String(Math.floor(Math.random() * 1e8)).padStart(8, '0') }; mostrarLogin('registro'); return toast('Así se registra una pareja nueva'); }
+      PASO.cel = CELS[r];
+      try { await api('entrar', { celular: CELS[r] }); entrarApp(); toast('Viendo como ' + NOMBRE[r]); } catch (err) { toast(err.message, true); }
+    });
+  }
+  SES = lee(K_SES);
+  if (!SES) return mostrarLogin('cel');
+  EST = lee(K_EST);
+  entrarApp();
+  try { await api('estado'); }
+  catch (e) { if (SES) toast(e.message, true); }
+}
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && SES && !$('#app').hidden) api('estado').catch(() => {}); });
+iniciar();
+</script>
+</body>
+</html>
